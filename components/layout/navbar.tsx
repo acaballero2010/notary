@@ -13,7 +13,6 @@ import {
   FileCheck2,
   CalendarPlus,
   LayoutDashboard,
-  Video,
   LogIn,
   LogOut,
   FolderLock,

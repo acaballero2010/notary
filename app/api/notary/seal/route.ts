@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+import { verifyApiAuth } from "@/lib/api-auth";
 
 interface SealAttestationRequest {
   referenceCode?: string;
@@ -10,6 +11,9 @@ interface SealAttestationRequest {
 }
 
 export async function POST(request: Request) {
+  const { errorResponse } = await verifyApiAuth(request);
+  if (errorResponse) return errorResponse;
+
   try {
     const body = (await request.json()) as SealAttestationRequest;
     const referenceCode = body.referenceCode?.trim();
@@ -43,8 +47,14 @@ export async function POST(request: Request) {
 
     // Server-side Trusted Timestamping (RFC 3161 style attestation)
     const tsaTimestampUtc = now.toISOString();
-    const signingSecret =
-      process.env.PKI_SIGNING_SECRET || "selyo-pnpki-dev-attestation-key";
+    const signingSecret = process.env.PKI_SIGNING_SECRET;
+    if (!signingSecret && process.env.REQUIRE_STRICT_AUTH === "true") {
+      return NextResponse.json(
+        { error: "PKI_SIGNING_SECRET is not configured on the server." },
+        { status: 500 }
+      );
+    }
+    const effectiveSecret = signingSecret || "selyo-pnpki-dev-attestation-key";
 
     const payloadToSign = [
       referenceCode,
@@ -55,7 +65,7 @@ export async function POST(request: Request) {
     ].join("|");
 
     const sealSignature = crypto
-      .createHmac("sha256", signingSecret)
+      .createHmac("sha256", effectiveSecret)
       .update(payloadToSign)
       .digest("hex");
 

@@ -18,7 +18,10 @@ import {
 } from "lucide-react";
 import { NOTARIZATION_REQUESTS, type NotarizationRequest } from "@/lib/mock-data";
 import { useAuth } from "@/lib/auth-context";
-import { recordSealedENBEntry } from "@/lib/firestore-service";
+import {
+  allocateNextENBNumber,
+  recordSealedENBEntry,
+} from "@/lib/firestore-service";
 import {
   DEFAULT_SESSION_STATE,
   subscribeToSessionState,
@@ -479,7 +482,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
         referenceCode={session.referenceCode}
         sha256Hash={sealedHash}
         uploadedPdfBytes={uploadedPdfBytes}
-        onPaid={(realSha256) => {
+        onPaid={async (realSha256) => {
           setIsPaid(true);
           setSealedHash(realSha256);
           syncSessionState(sessionId, {
@@ -487,11 +490,12 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
             sealedSha256: realSha256,
           });
           if (user) {
+            const seq = await allocateNextENBNumber(user.uid);
             recordSealedENBEntry({
-              entryNo: "Doc. No. 142",
-              bookNo: "Book III",
-              pageNo: "Page 29",
-              seriesOf: "Series of 2026",
+              entryNo: seq.entryNo,
+              bookNo: seq.bookNo,
+              pageNo: seq.pageNo,
+              seriesOf: seq.seriesOf,
               referenceCode: session.referenceCode,
               documentTitle: uploadedFileName || session.documentTitle,
               notarialAct: session.notarialAct,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+import { verifyApiAuth } from "@/lib/api-auth";
 
 interface PaymentIntentRequest {
   channel?: "gcash" | "maya" | "card";
@@ -12,6 +13,9 @@ interface PaymentIntentRequest {
 }
 
 export async function POST(request: Request) {
+  const { errorResponse } = await verifyApiAuth(request);
+  if (errorResponse) return errorResponse;
+
   try {
     const body = (await request.json()) as PaymentIntentRequest;
     const channel = body.channel || "gcash";

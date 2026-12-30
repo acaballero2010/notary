@@ -9,6 +9,7 @@ import {
   orderBy,
   serverTimestamp,
   addDoc,
+  runTransaction,
 } from "firebase/firestore";
 import { db } from "./firebase";
 import {
@@ -114,6 +115,49 @@ export async function verifyDocumentByCode(
     ENB_ENTRIES.find((e) => e.referenceCode.toUpperCase() === normalized) ??
     null;
   return { record: fallback, source: "mock" };
+}
+
+/**
+ * Atomically allocates the next sequential Electronic Notarial Book (ENB)
+ * Doc. No., Page No., Book No., and Series of Year for an ENP using a Firestore Transaction.
+ */
+export async function allocateNextENBNumber(enpUid: string): Promise<{
+  entryNo: string;
+  pageNo: string;
+  bookNo: string;
+  seriesOf: string;
+}> {
+  const year = new Date().getFullYear();
+  try {
+    const counterRef = doc(db, "enb_counters", enpUid);
+    const nextNum = await runTransaction(db, async (tx) => {
+      const snap = await tx.get(counterRef);
+      const current = snap.exists() ? Number(snap.data().lastDocNo || 142) : 142;
+      const next = current + 1;
+      tx.set(
+        counterRef,
+        { lastDocNo: next, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+      return next;
+    });
+    const pageNum = Math.ceil(nextNum / 5);
+    const bookNum = Math.ceil(pageNum / 50);
+    const roman = ["I", "II", "III", "IV", "V"][Math.min(bookNum - 1, 4)] || String(bookNum);
+    return {
+      entryNo: `Doc. No. ${nextNum}`,
+      pageNo: `Page ${pageNum}`,
+      bookNo: `Book ${roman}`,
+      seriesOf: `Series of ${year}`,
+    };
+  } catch {
+    return {
+      entryNo: "Doc. No. 143",
+      pageNo: "Page 29",
+      bookNo: "Book III",
+      seriesOf: `Series of ${year}`,
+    };
+  }
 }
 
 /**

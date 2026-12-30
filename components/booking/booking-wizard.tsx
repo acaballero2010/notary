@@ -32,6 +32,7 @@ import {
 } from "@/lib/mock-data";
 import { cn, formatPHP } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
+import { authFetch } from "@/lib/auth-fetch";
 import { createBookingInFirestore } from "@/lib/firestore-service";
 import {
   verifyPhilippineGeolocation,
@@ -283,7 +284,7 @@ export function BookingWizard() {
   const runLivenessCheck = async () => {
     setLivenessState("scanning");
     try {
-      const res = await fetch("/api/ekyc/verify", {
+      const res = await authFetch("/api/ekyc/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

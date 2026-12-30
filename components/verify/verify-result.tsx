@@ -12,72 +12,135 @@ import {
   FileCheck2,
   FileUp,
   KeyRound,
+  Loader2,
   Lock,
   QrCode,
   ShieldAlert,
   ShieldCheck,
   XCircle,
 } from "lucide-react";
-import { ENB_ENTRIES, type ENBEntry } from "@/lib/mock-data";
-import { verifyDocumentByCode } from "@/lib/firestore-service";
 import { computeSha256Hex } from "@/lib/pdf-seal-service";
-import { maskName } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+interface VerifyApiPayload {
+  valid: boolean;
+  status: string;
+  source?: "firestore" | "mock";
+  referenceCode: string;
+  enbRegistry: {
+    entryNo: string;
+    pageNo: string;
+    bookNo: string;
+    seriesOf: string;
+  };
+  documentTitle: string;
+  notarialAct: string;
+  enp: {
+    name: string;
+    rollNo: string;
+    commissionNo: string;
+    location: string;
+  };
+  pinValid: boolean | null;
+  partiesMasked: boolean;
+  parties: string[];
+  sha256Hash: string;
+  timestamp: string;
+}
+
 export function VerifyResult({ code }: { code: string }) {
   const normalized = decodeURIComponent(code).trim().toUpperCase();
-  const initialRecord =
-    ENB_ENTRIES.find((e) => e.referenceCode.toUpperCase() === normalized) ?? null;
 
-  const [record, setRecord] = useState<ENBEntry | null>(initialRecord);
-  const [source, setSource] = useState<"firestore" | "mock">("mock");
+  const [data, setData] = useState<VerifyApiPayload | null>(null);
+  const [loading, setLoading] = useState(true);
   const [pinInput, setPinInput] = useState("");
-  const [unmasked, setUnmasked] = useState(false);
+  const [pinLoading, setPinLoading] = useState(false);
   const [pinError, setPinError] = useState("");
   const [fileCheckStatus, setFileCheckStatus] = useState<
     "idle" | "match" | "mismatch"
   >("idle");
-  const [uploadedHash, setUploadedHash] = useState<string>("");
+  const [uploadedHash, setUploadedHash] = useState("");
 
-  const handleVerifyPdfFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !record) return;
-    const buffer = await file.arrayBuffer();
-    const digest = await computeSha256Hex(new Uint8Array(buffer));
-    setUploadedHash(digest);
-    if (digest.toLowerCase() === record.sha256Hash.toLowerCase()) {
-      setFileCheckStatus("match");
-    } else {
-      setFileCheckStatus("mismatch");
+  const fetchVerification = async (pin?: string) => {
+    const headers: HeadersInit = {};
+    if (pin) headers["x-verification-pin"] = pin;
+    const res = await fetch(`/api/v1/verify/${encodeURIComponent(normalized)}`, {
+      headers,
+    });
+    if (res.status === 429) {
+      const errBody = await res.json();
+      setPinError(errBody.error || "Too many attempts. Please wait.");
+      return null;
     }
+    if (!res.ok) return null;
+    return (await res.json()) as VerifyApiPayload;
   };
 
   useEffect(() => {
     let active = true;
-    verifyDocumentByCode(normalized).then((res) => {
-      if (!active) return;
-      setRecord(res.record);
-      setSource(res.source);
-    });
+    fetch(`/api/v1/verify/${encodeURIComponent(normalized)}`)
+      .then((res) => (res.ok ? (res.json() as Promise<VerifyApiPayload>) : null))
+      .then((payload) => {
+        if (active) setData(payload);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
     };
   }, [normalized]);
 
-  const handleUnlockPin = (e: React.FormEvent) => {
+  const handleUnlockPin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!record) return;
-    if (pinInput.trim() === record.verificationPin) {
-      setUnmasked(true);
-      setPinError("");
-    } else {
-      setPinError("Invalid single-use PIN. (Demo PIN: 241014)");
+    if (!pinInput.trim()) return;
+    setPinError("");
+    setPinLoading(true);
+    try {
+      const updated = await fetchVerification(pinInput.trim());
+      if (updated) {
+        setData(updated);
+        if (updated.pinValid === false) {
+          setPinError("Invalid single-use PIN. (Demo PIN: 241014)");
+        }
+      }
+    } finally {
+      setPinLoading(false);
     }
   };
 
-  if (!record) {
+  const handleRemask = async () => {
+    setPinInput("");
+    setPinError("");
+    const updated = await fetchVerification();
+    if (updated) setData(updated);
+  };
+
+  const handleVerifyPdfFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !data) return;
+    const buffer = await file.arrayBuffer();
+    const digest = await computeSha256Hex(new Uint8Array(buffer));
+    setUploadedHash(digest);
+    setFileCheckStatus(
+      digest.toLowerCase() === data.sha256Hash.toLowerCase()
+        ? "match"
+        : "mismatch"
+    );
+  };
+
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-3xl w-full px-4 py-16 flex flex-col items-center justify-center gap-3 text-sm text-slate-500">
+        <Loader2 className="h-6 w-6 animate-spin text-blue-700" />
+        <span>Verifying certificate against Electronic Notarial Book...</span>
+      </div>
+    );
+  }
+
+  if (!data) {
     return (
       <div className="mx-auto max-w-2xl w-full px-4 py-14">
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-4 shadow-sm">
@@ -105,7 +168,8 @@ export function VerifyResult({ code }: { code: string }) {
     );
   }
 
-  const isValid = record.status === "Sealed";
+  const isValid = data.valid;
+  const unmasked = !data.partiesMasked;
 
   return (
     <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-8 py-10 space-y-6">
@@ -117,12 +181,15 @@ export function VerifyResult({ code }: { code: string }) {
           </Link>
         </Button>
         <div className="flex items-center gap-2">
-          <Badge variant={source === "firestore" ? "compliant" : "secondary"} className="text-[10px]">
+          <Badge
+            variant={data.source === "firestore" ? "compliant" : "secondary"}
+            className="text-[10px]"
+          >
             <Database className="h-3 w-3" />
-            {source === "firestore" ? "Live Firestore ENB" : "Demo Registry"}
+            {data.source === "firestore" ? "Live Firestore ENB" : "Demo Registry"}
           </Badge>
           <span className="text-xs font-mono text-slate-500 tabular-nums">
-            {record.referenceCode}
+            {data.referenceCode}
           </span>
         </div>
       </div>
@@ -143,7 +210,7 @@ export function VerifyResult({ code }: { code: string }) {
                 Authentic Electronically Notarized Document
               </h1>
               <p className="text-xs sm:text-sm text-emerald-900/80 mt-0.5">
-                This certificate matches the immutable Electronic Notarial Book and SHA-256 digest under A.M. No. 24-10-14-SC.
+                Verified server-side against the Electronic Notarial Book and SHA-256 digest under A.M. No. 24-10-14-SC.
               </p>
             </div>
           </div>
@@ -181,7 +248,7 @@ export function VerifyResult({ code }: { code: string }) {
             </h2>
           </div>
           <Badge variant="outline" className="tabular-nums">
-            {record.entryNo} · {record.pageNo} · {record.bookNo}
+            {data.enbRegistry.entryNo} · {data.enbRegistry.pageNo} · {data.enbRegistry.bookNo}
           </Badge>
         </div>
 
@@ -189,30 +256,30 @@ export function VerifyResult({ code }: { code: string }) {
           <div>
             <dt className="text-slate-500">Document Title</dt>
             <dd className="font-semibold text-slate-900 mt-0.5 text-sm">
-              {record.documentTitle}
+              {data.documentTitle}
             </dd>
           </div>
           <div>
             <dt className="text-slate-500">Notarial Act Type</dt>
             <dd className="font-semibold text-slate-900 mt-0.5 text-sm">
-              {record.notarialAct}
+              {data.notarialAct}
             </dd>
           </div>
           <div>
             <dt className="text-slate-500">Commissioned ENP</dt>
             <dd className="font-semibold text-slate-900 mt-0.5">
-              {record.enpName}
+              {data.enp.name}
             </dd>
             <dd className="text-[11px] text-slate-500 tabular-nums">
-              Roll #{record.enpRollNo} · Commission {record.enpCommissionNo}
+              Roll #{data.enp.rollNo} · Commission {data.enp.commissionNo}
             </dd>
           </div>
           <div>
             <dt className="text-slate-500">Timestamp &amp; Jurisdiction</dt>
             <dd className="font-semibold text-slate-900 mt-0.5 tabular-nums">
-              {record.timestamp}
+              {data.timestamp}
             </dd>
-            <dd className="text-[11px] text-slate-500">{record.location}</dd>
+            <dd className="text-[11px] text-slate-500">{data.enp.location}</dd>
           </div>
         </dl>
 
@@ -235,7 +302,7 @@ export function VerifyResult({ code }: { code: string }) {
             </label>
           </div>
           <p className="font-mono text-[11px] text-slate-600 break-all">
-            {record.sha256Hash}
+            {data.sha256Hash}
           </p>
           {fileCheckStatus === "match" && (
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-800 flex items-center gap-2">
@@ -258,7 +325,7 @@ export function VerifyResult({ code }: { code: string }) {
           )}
         </div>
 
-        {/* Masked Party Names + Single-Use PIN Toggle (Data Privacy Act RA 10173) */}
+        {/* Server-Side Masked Party Names + Rate-Limited Single-Use PIN */}
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -268,10 +335,10 @@ export function VerifyResult({ code }: { code: string }) {
                 ) : (
                   <EyeOff className="h-3.5 w-3.5 text-slate-500" />
                 )}
-                Signatories &amp; Parties (DPA Privacy Protected)
+                Signatories &amp; Parties (Server-Enforced DPA RA 10173 Masking)
               </h3>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                Names are masked by default under RA 10173. Enter the client&apos;s single-use PIN to unmask.
+                PINs are verified server-side with rate limiting and never exposed to client browsers.
               </p>
             </div>
             {unmasked && (
@@ -279,10 +346,7 @@ export function VerifyResult({ code }: { code: string }) {
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => {
-                  setUnmasked(false);
-                  setPinInput("");
-                }}
+                onClick={handleRemask}
               >
                 Re-mask Names
               </Button>
@@ -290,12 +354,12 @@ export function VerifyResult({ code }: { code: string }) {
           </div>
 
           <ul className="space-y-1.5">
-            {record.parties.map((party) => (
+            {data.parties.map((party) => (
               <li
                 key={party}
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 flex items-center justify-between"
               >
-                <span>{unmasked ? party : maskName(party)}</span>
+                <span>{party}</span>
                 <Badge variant={unmasked ? "verified" : "secondary"} className="text-[10px]">
                   {unmasked ? "Unmasked" : "Masked"}
                 </Badge>
@@ -317,8 +381,8 @@ export function VerifyResult({ code }: { code: string }) {
                   className="pl-8 h-9 text-xs font-mono"
                 />
               </div>
-              <Button type="submit" size="sm" variant="default">
-                Unmask Parties
+              <Button type="submit" size="sm" variant="default" disabled={pinLoading}>
+                {pinLoading ? "Verifying..." : "Unmask Parties"}
               </Button>
             </form>
           )}

@@ -24,6 +24,7 @@ import {
   verifyPhilippineGeolocation,
   type GeoVerificationResult,
 } from "@/lib/geo-service";
+import { authFetch } from "@/lib/auth-fetch";
 import { uploadSessionRecording } from "@/lib/storage-service";
 
 interface VideoPanelProps {
@@ -68,7 +69,7 @@ export function VideoPanel({
   // Fetch WebRTC room token & run PH geofencing check on mount
   useEffect(() => {
     let active = true;
-    fetch("/api/session/token", {
+    authFetch("/api/session/token", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -363,6 +364,7 @@ export function VideoPanel({
         <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             {idSnapshotUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={idSnapshotUrl}
                 alt="Captured ID Hold-Up Frame"

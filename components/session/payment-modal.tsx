@@ -30,6 +30,7 @@ import {
   generateSealedNotarialPdf,
 } from "@/lib/pdf-seal-service";
 import { generateElectronicReceiptPdf } from "@/lib/receipt-pdf-service";
+import { authFetch } from "@/lib/auth-fetch";
 import { uploadSealedPdf } from "@/lib/storage-service";
 
 interface PaymentModalProps {
@@ -91,7 +92,7 @@ export function PaymentModal({
     setStatus("processing");
     try {
       // 1. Process Philippine Payment Intent & Split Settlement
-      const payRes = await fetch("/api/payments/intent", {
+      const payRes = await authFetch("/api/payments/intent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -138,7 +139,7 @@ export function PaymentModal({
 
       // Request server-side PNPKI / RFC-3161 cryptographic seal attestation
       try {
-        const sealRes = await fetch("/api/notary/seal", {
+        const sealRes = await authFetch("/api/notary/seal", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

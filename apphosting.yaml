@@ -1,9 +1,9 @@
 # Firebase App Hosting configuration for Selyo.PH (Next.js App Router)
 # API keys are NOT stored here; App Hosting automatically injects FIREBASE_WEBAPP_CONFIG
-# or you can set secrets via `firebase apphosting:secrets:set`.
+# and third-party secrets should be configured via `firebase apphosting:secrets:set`.
 runConfig:
   minInstances: 0
   maxInstances: 10
   concurrency: 80
   cpu: 1
-  memoryMiB: 512
+  memoryMiB: 1024
