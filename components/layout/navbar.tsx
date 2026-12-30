@@ -16,6 +16,8 @@ import {
   Video,
   LogIn,
   LogOut,
+  FolderLock,
+  FileText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRole } from "@/lib/role-context";
@@ -41,9 +43,10 @@ export function Navbar() {
   const navLinks = [
     { href: "/", label: "Overview", icon: ShieldCheck },
     { href: "/book", label: "Book Notary", icon: CalendarPlus },
-    { href: "/session/SES-2026-0418", label: "Live Session", icon: Video },
+    { href: "/templates", label: "Templates", icon: FileText },
+    { href: "/vault", label: "My Vault", icon: FolderLock },
     { href: "/notary/dashboard", label: "ENP Workspace", icon: LayoutDashboard },
-    { href: "/verify", label: "Verify Document", icon: FileCheck2 },
+    { href: "/verify", label: "Verify", icon: FileCheck2 },
   ];
 
   const handleRoleSwitch = (nextRole: UserRole, defaultRoute: string) => {

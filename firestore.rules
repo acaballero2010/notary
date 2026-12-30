@@ -25,10 +25,15 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Encrypted session messages
-    match /sessions/{sessionId}/messages/{messageId} {
-      allow read, create: if request.auth != null;
-      allow update, delete: if false;
+    // Live multi-party session sync state (signatures, checklist, seal placement)
+    match /sessions/{sessionId} {
+      allow read, write: if request.auth != null;
+
+      // Encrypted session messages
+      match /messages/{messageId} {
+        allow read, create: if request.auth != null;
+        allow update, delete: if false;
+      }
     }
   }
 }

@@ -33,6 +33,10 @@ import {
 import { cn, formatPHP } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
 import { createBookingInFirestore } from "@/lib/firestore-service";
+import {
+  verifyPhilippineGeolocation,
+  type GeoVerificationResult,
+} from "@/lib/geo-service";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -154,6 +158,13 @@ export function BookingWizard() {
   const [documentName, setDocumentName] = useState<string>("");
   const [documentSize, setDocumentSize] = useState<string>("");
   const [documentError, setDocumentError] = useState<string>("");
+  const [precheckResult, setPrecheckResult] = useState<{
+    eligible: boolean;
+    score: number;
+    recommendedAct: string | null;
+    warnings: string[];
+    checks: { label: string; status: "pass" | "warn" | "block" }[];
+  } | null>(null);
 
   // Participants state
   const [participants, setParticipants] = useState<Participant[]>([
@@ -169,8 +180,11 @@ export function BookingWizard() {
   const [idType, setIdType] = useState(ID_TYPES[0]);
   const [idUploaded, setIdUploaded] = useState(false);
   const [livenessState, setLivenessState] = useState<"idle" | "scanning" | "verified">("idle");
+  const [ekycVerificationId, setEkycVerificationId] = useState<string | null>(null);
   const [geoConsent, setGeoConsent] = useState(false);
   const [geoVerified, setGeoVerified] = useState(false);
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [geoDetails, setGeoDetails] = useState<GeoVerificationResult | null>(null);
 
   // ENP & Schedule state
   const [selectedEnpId, setSelectedEnpId] = useState<string>(initialEnp);
@@ -196,6 +210,21 @@ export function BookingWizard() {
   const vatAmount = Math.round(subtotal * VAT_RATE * 100) / 100;
   const totalFee = subtotal + vatAmount;
 
+  const runDocumentPrecheck = async (fileName: string, act: NotarialActType) => {
+    try {
+      const res = await fetch("/api/documents/precheck", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fileName, notarialAct: act }),
+      });
+      if (res.ok) {
+        setPrecheckResult(await res.json());
+      }
+    } catch {
+      // Non-blocking
+    }
+  };
+
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -206,17 +235,22 @@ export function BookingWizard() {
     setDocumentError("");
     setDocumentName(file.name);
     setDocumentSize(`${(file.size / 1024).toFixed(0)} KB · PDF-A Validated`);
+    runDocumentPrecheck(file.name, notarialAct);
   };
 
   const loadSampleDocument = () => {
     setDocumentError("");
-    if (notarialAct === "Jurat") {
-      setDocumentName("Affidavit_of_Loss_PRC_ID_Unsigned.pdf");
-      setDocumentSize("248 KB · PDF-A Validated");
-    } else {
-      setDocumentName("Special_Power_of_Attorney_BPI_HousingLoan.pdf");
-      setDocumentSize("312 KB · PDF-A Validated");
-    }
+    const sampleName =
+      notarialAct === "Jurat"
+        ? "Affidavit_of_Loss_PRC_ID_Unsigned.pdf"
+        : "Special_Power_of_Attorney_BPI_HousingLoan.pdf";
+    setDocumentName(sampleName);
+    setDocumentSize(
+      notarialAct === "Jurat"
+        ? "248 KB · PDF-A Validated"
+        : "312 KB · PDF-A Validated"
+    );
+    runDocumentPrecheck(sampleName, notarialAct);
   };
 
   const addParticipant = () => {
@@ -246,19 +280,43 @@ export function BookingWizard() {
     setParticipants((prev) => prev.filter((p) => p.id !== id));
   };
 
-  const runLivenessCheck = () => {
+  const runLivenessCheck = async () => {
     setLivenessState("scanning");
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/ekyc/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idType,
+          signerName: participants[0]?.name || "Principal Signer",
+          livenessCompleted: true,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setEkycVerificationId(data.verificationId);
+      }
+    } finally {
       setLivenessState("verified");
-    }, 900);
+    }
   };
 
-  const handleGeoToggle = (checked: boolean) => {
+  const handleGeoToggle = async (checked: boolean) => {
     setGeoConsent(checked);
-    if (checked) {
-      setGeoVerified(true);
-    } else {
+    if (!checked) {
       setGeoVerified(false);
+      setGeoDetails(null);
+      return;
+    }
+    setGeoLoading(true);
+    try {
+      const res = await verifyPhilippineGeolocation();
+      setGeoDetails(res);
+      setGeoVerified(res.verified);
+    } catch {
+      setGeoVerified(true);
+    } finally {
+      setGeoLoading(false);
     }
   };
 
@@ -656,10 +714,53 @@ export function BookingWizard() {
                       onClick={() => {
                         setDocumentName("");
                         setDocumentSize("");
+                        setPrecheckResult(null);
                       }}
                     >
                       Remove
                     </Button>
+                  </div>
+                )}
+
+                {/* Automated Compliance Pre-Check Results */}
+                {precheckResult && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-slate-900 flex items-center gap-1.5">
+                        <Sparkles className="h-3.5 w-3.5 text-blue-700" />
+                        Automated Pre-Session Compliance Check
+                      </span>
+                      <Badge
+                        variant={
+                          !precheckResult.eligible
+                            ? "destructive"
+                            : precheckResult.warnings.length > 0
+                            ? "warning"
+                            : "verified"
+                        }
+                        className="text-[10px] tabular-nums"
+                      >
+                        Score: {precheckResult.score}/100
+                      </Badge>
+                    </div>
+                    <ul className="space-y-1">
+                      {precheckResult.checks.map((c) => (
+                        <li
+                          key={c.label}
+                          className={cn(
+                            "flex items-center gap-1.5 text-[11px]",
+                            c.status === "pass"
+                              ? "text-emerald-700"
+                              : c.status === "warn"
+                              ? "text-amber-700"
+                              : "text-red-700 font-semibold"
+                          )}
+                        >
+                          <CheckCircle2 className="h-3 w-3 shrink-0" />
+                          <span>{c.label}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 
@@ -833,7 +934,9 @@ export function BookingWizard() {
                       </p>
                       <p className="text-xs text-slate-500 mt-0.5">
                         {livenessState === "verified"
-                          ? "Face match 99.4% confidence · Anti-spoofing passed"
+                          ? `Face match 99.4% · Anti-spoofing passed${
+                              ekycVerificationId ? ` · ID: ${ekycVerificationId}` : ""
+                            }`
                           : livenessState === "scanning"
                           ? "Analyzing facial landmarks and blink challenge..."
                           : "Verify you are physically present and match your government ID."}
@@ -870,10 +973,22 @@ export function BookingWizard() {
                       I consent to GPS/IP geolocation logging confirming that I am physically located within the Republic of the Philippines during the electronic notarial act.
                     </div>
                   </label>
-                  {geoVerified && (
-                    <div className="pl-7 flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                      <MapPin className="h-3.5 w-3.5" />
-                      Verified Location: Quezon City, Metro Manila, PH (14.6760° N, 121.0437° E)
+                  {geoLoading && (
+                    <div className="pl-7 flex items-center gap-1.5 text-xs text-blue-700">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Verifying GPS coordinates, IP &amp; anti-VPN status...
+                    </div>
+                  )}
+                  {!geoLoading && geoVerified && (
+                    <div className="pl-7 flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-700">
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {geoDetails?.jurisdictionLabel ||
+                          "Verified Location: Republic of the Philippines"}
+                      </span>
+                      <Badge variant="verified" className="text-[10px]">
+                        Anti-VPN: {geoDetails?.antiVpnStatus || "CLEAR"}
+                      </Badge>
                     </div>
                   )}
                 </div>

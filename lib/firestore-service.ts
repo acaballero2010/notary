@@ -129,6 +129,24 @@ export async function recordSealedENBEntry(
 }
 
 /**
+ * Rotate the single-use verification PIN for an ENB entry in Firestore.
+ */
+export async function rotateVerificationPinInFirestore(
+  referenceCode: string,
+  newPin: string
+): Promise<boolean> {
+  try {
+    await updateDoc(doc(db, "enb_entries", referenceCode.toUpperCase()), {
+      verificationPin: newPin,
+      pinRotatedAt: serverTimestamp(),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Seed the live Firestore `enb_entries` and `bookings` collections with Philippine demo data
  * owned by the currently signed-in user so they can test live CRUD immediately.
  */

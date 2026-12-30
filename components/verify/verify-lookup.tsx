@@ -11,6 +11,7 @@ import {
   ArrowRight,
   ScanLine,
   Building2,
+  Code2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,19 @@ export function VerifyLookup() {
   const router = useRouter();
   const [code, setCode] = useState("");
   const [scanning, setScanning] = useState(false);
+  const [apiResponse, setApiResponse] = useState<string | null>(null);
+  const [apiLoading, setApiLoading] = useState(false);
+
+  const testEnterpriseApi = async () => {
+    setApiLoading(true);
+    try {
+      const res = await fetch("/api/v1/verify/SLY-2026-8841-PH");
+      const data = await res.json();
+      setApiResponse(JSON.stringify(data, null, 2));
+    } finally {
+      setApiLoading(false);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -160,6 +174,45 @@ export function VerifyLookup() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Enterprise Bank Verification REST API Card */}
+      <div className="rounded-2xl border border-slate-200 bg-slate-900 text-white p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+              <Code2 className="h-3.5 w-3.5" />
+              Enterprise Bank &amp; Agency REST API
+            </p>
+            <h2 className="text-base font-bold mt-1">
+              Programmatic Notarial Verification Endpoint
+            </h2>
+            <p className="text-xs text-slate-300 mt-0.5">
+              Integrate directly into BPI, BDO, Metrobank, or SEC workflows. Pass optional{" "}
+              <code className="text-emerald-300">x-verification-pin</code> header to unmask parties.
+            </p>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="emerald"
+            onClick={testEnterpriseApi}
+            disabled={apiLoading}
+            className="shrink-0"
+          >
+            {apiLoading ? "Calling API..." : "Test Live API"}
+          </Button>
+        </div>
+
+        <div className="rounded-lg bg-slate-950 border border-slate-800 px-3.5 py-2.5 font-mono text-xs text-blue-300 overflow-x-auto">
+          GET /api/v1/verify/SLY-2026-8841-PH
+        </div>
+
+        {apiResponse && (
+          <pre className="rounded-lg bg-slate-950 border border-slate-800 p-3.5 font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-64">
+            {apiResponse}
+          </pre>
+        )}
       </div>
     </div>
   );

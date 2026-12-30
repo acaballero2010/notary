@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -13,10 +13,17 @@ import {
   FileText,
   ArrowLeft,
   AlertCircle,
+  Wifi,
+  FileUp,
 } from "lucide-react";
 import { NOTARIZATION_REQUESTS, type NotarizationRequest } from "@/lib/mock-data";
 import { useAuth } from "@/lib/auth-context";
 import { recordSealedENBEntry } from "@/lib/firestore-service";
+import {
+  DEFAULT_SESSION_STATE,
+  subscribeToSessionState,
+  syncSessionState,
+} from "@/lib/session-sync";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -50,30 +57,80 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
     NOTARIZATION_REQUESTS.find((r) => r.id === sessionId) ??
     NOTARIZATION_REQUESTS[0];
 
-  const [principalSigned, setPrincipalSigned] = useState(false);
-  const [witnessSigned, setWitnessSigned] = useState(false);
-  const [enpSealed, setEnpSealed] = useState(false);
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({
-    "id-match": true,
-    "geo-ph": true,
-    voluntary: false,
-    "act-rule": false,
-  });
+  const [principalSigned, setPrincipalSigned] = useState(
+    DEFAULT_SESSION_STATE.principalSigned
+  );
+  const [witnessSigned, setWitnessSigned] = useState(
+    DEFAULT_SESSION_STATE.witnessSigned
+  );
+  const [enpSealed, setEnpSealed] = useState(DEFAULT_SESSION_STATE.enpSealed);
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>(
+    DEFAULT_SESSION_STATE.checkedItems
+  );
+  const [isPaid, setIsPaid] = useState(DEFAULT_SESSION_STATE.isPaid);
+  const [sealedHash, setSealedHash] = useState(session.sha256Hash);
+  const [liveSyncConnected, setLiveSyncConnected] = useState(false);
+
+  const [uploadedPdfBytes, setUploadedPdfBytes] = useState<Uint8Array | undefined>(
+    undefined
+  );
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [paymentOpen, setPaymentOpen] = useState(false);
-  const [isPaid, setIsPaid] = useState(false);
+
+  // Real-time multi-party Firestore sync
+  useEffect(() => {
+    const unsub = subscribeToSessionState(sessionId, (state, isLive) => {
+      setLiveSyncConnected(isLive);
+      setPrincipalSigned(state.principalSigned);
+      setWitnessSigned(state.witnessSigned);
+      setEnpSealed(state.enpSealed);
+      setIsPaid(state.isPaid);
+      setCheckedItems(state.checkedItems);
+      if (state.sealedSha256) {
+        setSealedHash(state.sealedSha256);
+      }
+    });
+    return () => unsub();
+  }, [sessionId]);
 
   const allChecklistComplete = CHECKLIST_ITEMS.every(
     (item) => checkedItems[item.id]
   );
 
   const toggleCheck = (id: string, checked: boolean) => {
-    setCheckedItems((prev) => ({ ...prev, [id]: checked }));
+    const next = { ...checkedItems, [id]: checked };
+    setCheckedItems(next);
+    syncSessionState(sessionId, { checkedItems: next });
+  };
+
+  const handlePrincipalSign = () => {
+    setPrincipalSigned(true);
+    syncSessionState(sessionId, { principalSigned: true });
+  };
+
+  const handleWitnessSign = () => {
+    setWitnessSigned(true);
+    syncSessionState(sessionId, { witnessSigned: true });
+  };
+
+  const handleAttachPdf = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !file.name.toLowerCase().endsWith(".pdf")) return;
+    const buffer = await file.arrayBuffer();
+    setUploadedPdfBytes(new Uint8Array(buffer));
+    setUploadedFileName(file.name);
   };
 
   const handleSealAndRelease = () => {
-    if (!principalSigned) setPrincipalSigned(true);
-    if (!witnessSigned) setWitnessSigned(true);
+    const patch = {
+      principalSigned: true,
+      witnessSigned: true,
+      enpSealed: true,
+    };
+    setPrincipalSigned(true);
+    setWitnessSigned(true);
     setEnpSealed(true);
+    syncSessionState(sessionId, patch);
     setPaymentOpen(true);
   };
 
@@ -84,10 +141,20 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
         <div className="flex items-center gap-2 min-w-0">
           <FileText className="h-4 w-4 text-blue-700 shrink-0" />
           <span className="text-xs font-semibold text-slate-900 truncate">
-            {session.documentTitle}
+            {uploadedFileName || session.documentTitle}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
+          <label className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <FileUp className="h-3 w-3 text-blue-700" />
+            <span>{uploadedFileName ? "Replace PDF" : "Attach PDF"}</span>
+            <input
+              type="file"
+              accept=".pdf,application/pdf"
+              onChange={handleAttachPdf}
+              className="sr-only"
+            />
+          </label>
           <Badge variant="outline" className="text-[10px]">
             {session.notarialAct}
           </Badge>
@@ -117,7 +184,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
               Republic of the Philippines · City of Makati
             </p>
             <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
-              Special Power of Attorney
+              {uploadedFileName ? uploadedFileName.replace(/\.pdf$/i, "") : "Special Power of Attorney"}
             </h3>
             <p className="text-[10px] text-slate-400 tabular-nums">
               PDF-A/1b · Ref: {session.referenceCode}
@@ -134,12 +201,11 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
             IN WITNESS WHEREOF, I have hereunto affixed my electronic signature this <strong>30th day of December 2026</strong> via Remote Electronic Notarization (REN) pursuant to Supreme Court A.M. No. 24-10-14-SC.
           </p>
 
-          {/* Interactive Signature Placeholders */}
+          {/* Interactive Signature Placeholders (Synced Live) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
-            {/* Principal Signature Box */}
             <button
               type="button"
-              onClick={() => setPrincipalSigned(true)}
+              onClick={handlePrincipalSign}
               className={cn(
                 "rounded-lg border-2 border-dashed p-3 text-left transition-all cursor-pointer",
                 principalSigned
@@ -173,10 +239,9 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
               )}
             </button>
 
-            {/* Witness Signature Box */}
             <button
               type="button"
-              onClick={() => setWitnessSigned(true)}
+              onClick={handleWitnessSign}
               className={cn(
                 "rounded-lg border-2 border-dashed p-3 text-left transition-all cursor-pointer",
                 witnessSigned
@@ -237,7 +302,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
                     Doc. No. 142 · Page No. 29 · Book No. III · Series of 2026
                   </p>
                   <p className="font-mono text-[9px] text-slate-500 truncate">
-                    SHA-256: {session.sha256Hash}
+                    SHA-256: {sealedHash}
                   </p>
                 </div>
               </div>
@@ -312,7 +377,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
           >
             <Stamp className="h-4 w-4" />
             {isPaid
-              ? "View Sealed Certificate & Receipt"
+              ? "Download Sealed PDF Certificate"
               : "Sign & Apply Electronic Seal"}
           </Button>
         </div>
@@ -346,16 +411,26 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
           </div>
         </div>
 
-        <Badge variant="verified" className="hidden sm:inline-flex">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          PhilSys eKYC &amp; PH Geolocation Passed
-        </Badge>
+        <div className="flex items-center gap-2">
+          <Badge
+            variant={liveSyncConnected ? "verified" : "secondary"}
+            className="text-[11px]"
+          >
+            <Wifi className="h-3 w-3" />
+            {liveSyncConnected ? "Real-Time Sync Active" : "Local Mode"}
+          </Badge>
+          <Badge variant="verified" className="hidden sm:inline-flex">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            eKYC &amp; PH Geo Passed
+          </Badge>
+        </div>
       </div>
 
       {/* Desktop Split-Screen Layout */}
       <div className="hidden lg:grid lg:grid-cols-12 gap-5 flex-1 min-h-[680px]">
         <div className="lg:col-span-5">
           <VideoPanel
+            sessionId={session.id}
             enpName={session.enpName}
             clientName={session.clientName}
             witnessName={session.witnessName}
@@ -380,6 +455,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
           </TabsList>
           <TabsContent value="video">
             <VideoPanel
+              sessionId={session.id}
               enpName={session.enpName}
               clientName={session.clientName}
               witnessName={session.witnessName}
@@ -395,11 +471,21 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
         open={paymentOpen}
         onOpenChange={setPaymentOpen}
         enpFee={session.feePHP}
-        documentTitle={session.documentTitle}
+        documentTitle={uploadedFileName || session.documentTitle}
+        notarialAct={session.notarialAct}
+        clientName={session.clientName}
+        witnessName={session.witnessName}
+        enpName={session.enpName}
         referenceCode={session.referenceCode}
-        sha256Hash={session.sha256Hash}
-        onPaid={() => {
+        sha256Hash={sealedHash}
+        uploadedPdfBytes={uploadedPdfBytes}
+        onPaid={(realSha256) => {
           setIsPaid(true);
+          setSealedHash(realSha256);
+          syncSessionState(sessionId, {
+            isPaid: true,
+            sealedSha256: realSha256,
+          });
           if (user) {
             recordSealedENBEntry({
               entryNo: "Doc. No. 142",
@@ -407,7 +493,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
               pageNo: "Page 29",
               seriesOf: "Series of 2026",
               referenceCode: session.referenceCode,
-              documentTitle: session.documentTitle,
+              documentTitle: uploadedFileName || session.documentTitle,
               notarialAct: session.notarialAct,
               parties: [
                 session.clientName,
@@ -416,9 +502,9 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
               enpName: session.enpName,
               enpCommissionNo: "MKT-ENP-2025-0418",
               enpRollNo: "68412",
-              timestamp: "2026-12-30 13:14:22 PHT",
+              timestamp: new Date().toISOString().replace("T", " ").slice(0, 19) + " PHT",
               location: "Makati City, Metro Manila",
-              sha256Hash: session.sha256Hash,
+              sha256Hash: realSha256,
               status: "Sealed",
               verificationPin: "241014",
               feePHP: session.feePHP,

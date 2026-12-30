@@ -20,6 +20,8 @@ import {
   X,
   Building2,
   Download,
+  FileBadge2,
+  FileText,
 } from "lucide-react";
 import {
   ENB_ENTRIES,
@@ -38,6 +40,8 @@ import {
   seedDemoDataToFirestore,
   updateBookingStatusInFirestore,
 } from "@/lib/firestore-service";
+import { generateMonthlyENBReportPdf } from "@/lib/enb-report-service";
+import { downloadPdfBytes } from "@/lib/pdf-seal-service";
 import { cn, formatPHP } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -204,7 +208,7 @@ export function ENPDashboard() {
 
   const exportENB = () => {
     const header = "Entry No,Book,Page,Series,Reference Code,Document Title,Notarial Act,Timestamp,SHA-256,Status";
-    const rows = ENB_ENTRIES.map((e) =>
+    const rows = enbEntries.map((e) =>
       `"${e.entryNo}","${e.bookNo}","${e.pageNo}","${e.seriesOf}","${e.referenceCode}","${e.documentTitle}","${e.notarialAct}","${e.timestamp}","${e.sha256Hash}","${e.status}"`
     );
     const csv = [header, ...rows].join("\n");
@@ -215,6 +219,19 @@ export function ENPDashboard() {
     a.download = "Electronic_Notarial_Book_2026.csv";
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const exportClerkOfCourtPdf = async () => {
+    const bytes = await generateMonthlyENBReportPdf({
+      enpName: "Atty. Maria Clara S. Reyes",
+      enpRollNo: "68412",
+      enpCommissionNo: "MKT-ENP-2025-0418",
+      ibpChapter: "IBP Makati Chapter",
+      location: "Makati City, Metro Manila",
+      periodLabel: "December 2026",
+      entries: enbEntries,
+    });
+    downloadPdfBytes(bytes, "Clerk_of_Court_Monthly_ENB_Report_Dec2026.pdf");
   };
 
   const activeRequest =
@@ -275,6 +292,12 @@ export function ENPDashboard() {
               Seed Live Firestore
             </Button>
           )}
+          <Button asChild variant="outline" size="sm">
+            <Link href="/admin/enp">
+              <FileBadge2 className="h-4 w-4" />
+              ENP Credentials
+            </Link>
+          </Button>
           <Button
             type="button"
             variant="outline"
@@ -490,10 +513,21 @@ export function ENPDashboard() {
                   Tamper-evident ledger auto-populated upon electronic sealing per A.M. No. 24-10-14-SC.
                 </p>
               </div>
-              <Button type="button" variant="outline" size="sm" onClick={exportENB}>
-                <Download className="h-3.5 w-3.5" />
-                Export CSV for Clerk of Court
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  variant="default"
+                  size="sm"
+                  onClick={exportClerkOfCourtPdf}
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  Clerk of Court Monthly PDF
+                </Button>
+                <Button type="button" variant="outline" size="sm" onClick={exportENB}>
+                  <Download className="h-3.5 w-3.5" />
+                  Export CSV
+                </Button>
+              </div>
             </div>
 
             <div className="overflow-x-auto">

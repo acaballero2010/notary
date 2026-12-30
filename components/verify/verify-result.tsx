@@ -10,6 +10,7 @@ import {
   Eye,
   EyeOff,
   FileCheck2,
+  FileUp,
   KeyRound,
   Lock,
   QrCode,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { ENB_ENTRIES, type ENBEntry } from "@/lib/mock-data";
 import { verifyDocumentByCode } from "@/lib/firestore-service";
+import { computeSha256Hex } from "@/lib/pdf-seal-service";
 import { maskName } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,6 +36,23 @@ export function VerifyResult({ code }: { code: string }) {
   const [pinInput, setPinInput] = useState("");
   const [unmasked, setUnmasked] = useState(false);
   const [pinError, setPinError] = useState("");
+  const [fileCheckStatus, setFileCheckStatus] = useState<
+    "idle" | "match" | "mismatch"
+  >("idle");
+  const [uploadedHash, setUploadedHash] = useState<string>("");
+
+  const handleVerifyPdfFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !record) return;
+    const buffer = await file.arrayBuffer();
+    const digest = await computeSha256Hex(new Uint8Array(buffer));
+    setUploadedHash(digest);
+    if (digest.toLowerCase() === record.sha256Hash.toLowerCase()) {
+      setFileCheckStatus("match");
+    } else {
+      setFileCheckStatus("mismatch");
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -197,15 +216,46 @@ export function VerifyResult({ code }: { code: string }) {
           </div>
         </dl>
 
-        {/* SHA-256 Digest */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700">
-            <Lock className="h-3.5 w-3.5 text-blue-700" />
-            SHA-256 Document Hash
+        {/* SHA-256 Digest + Local PDF Hash Verification */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700">
+              <Lock className="h-3.5 w-3.5 text-blue-700" />
+              SHA-256 Document Hash
+            </div>
+            <label className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-blue-700 hover:bg-blue-50 cursor-pointer">
+              <FileUp className="h-3.5 w-3.5" />
+              <span>Verify Local PDF File</span>
+              <input
+                type="file"
+                accept=".pdf,application/pdf"
+                onChange={handleVerifyPdfFile}
+                className="sr-only"
+              />
+            </label>
           </div>
           <p className="font-mono text-[11px] text-slate-600 break-all">
             {record.sha256Hash}
           </p>
+          {fileCheckStatus === "match" && (
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-800 flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span>
+                <strong>Exact Bit-for-Bit Match!</strong> The uploaded PDF&apos;s SHA-256 digest matches the Electronic Notarial Book record.
+              </span>
+            </div>
+          )}
+          {fileCheckStatus === "mismatch" && (
+            <div className="rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-800 space-y-1">
+              <div className="flex items-center gap-2 font-semibold">
+                <AlertTriangle className="h-4 w-4 text-red-600 shrink-0" />
+                Hash Mismatch — File Altered or Different Copy
+              </div>
+              <p className="font-mono text-[10px] break-all text-red-700">
+                Uploaded file hash: {uploadedHash}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Masked Party Names + Single-Use PIN Toggle (Data Privacy Act RA 10173) */}
