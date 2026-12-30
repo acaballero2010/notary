@@ -2,17 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import {
-  MapPin,
-  Star,
-  ShieldCheck,
-  Clock,
-  ArrowRight,
-  SlidersHorizontal,
-} from "lucide-react";
+import { MapPin, Star, Clock, ArrowRight, ShieldCheck } from "lucide-react";
 import { ENP_LIST } from "@/lib/mock-data";
-import { formatPHP } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
+import { cn, formatPHP } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 
@@ -24,95 +16,75 @@ const SPECIALTIES = [
   "Affidavits & Jurats",
   "Commercial Contracts",
   "Banking & Finance",
-  "Academic & HR",
 ];
 
 export function FeaturedENPs() {
   const [specialty, setSpecialty] = useState("All Specialties");
   const [availableOnly, setAvailableOnly] = useState(false);
-  const [minRating, setMinRating] = useState<number>(0);
 
   const filteredEnps = useMemo(() => {
     return ENP_LIST.filter((enp) => {
-      if (specialty !== "All Specialties" && !enp.specialties.includes(specialty)) {
+      if (
+        specialty !== "All Specialties" &&
+        !enp.specialties.includes(specialty)
+      ) {
         return false;
       }
       if (availableOnly && !enp.availableToday) {
         return false;
       }
-      if (enp.rating < minRating) {
-        return false;
-      }
       return true;
     });
-  }, [specialty, availableOnly, minRating]);
+  }, [specialty, availableOnly]);
 
   return (
-    <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <section className="py-16 sm:py-22 bg-white border-b border-stone-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A7B2C] mb-2">
               Commissioned Directory
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              Featured Electronic Notaries Public (ENPs)
+            <h2 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0B1220]">
+              Electronic Notaries Public
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
-              All ENPs hold active Philippine Roll of Attorneys standing, IBP good standing, and Supreme Court electronic notarial commissions.
+            <p className="mt-2 text-sm text-stone-600">
+              Vetted against the Supreme Court Roll of Attorneys, IBP good standing, and active electronic notarial commissions.
             </p>
           </div>
 
-          {/* Filters */}
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-            <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" />
-              <select
-                value={specialty}
-                onChange={(e) => setSpecialty(e.target.value)}
-                aria-label="Filter by specialty"
-                className="text-xs font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer"
-              >
-                {SPECIALTIES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <label className="inline-flex items-center gap-2.5 text-xs font-medium text-stone-700 cursor-pointer shrink-0">
+            <Switch
+              checked={availableOnly}
+              onCheckedChange={setAvailableOnly}
+            />
+            <span>Available Today (PHT)</span>
+          </label>
+        </div>
 
-            <div className="h-4 w-px bg-slate-200" />
-
-            <select
-              value={minRating}
-              onChange={(e) => setMinRating(Number(e.target.value))}
-              aria-label="Filter by rating"
-              className="text-xs font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer"
+        {/* Clean Horizontal Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-8 pb-4 border-b border-stone-200">
+          {SPECIALTIES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setSpecialty(s)}
+              className={cn(
+                "rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                specialty === s
+                  ? "bg-[#0B1220] text-white"
+                  : "text-stone-600 hover:bg-stone-100 hover:text-[#0B1220]"
+              )}
             >
-              <option value={0}>Any Rating</option>
-              <option value={4.9}>4.9+ Stars</option>
-              <option value={5.0}>5.0 Stars Only</option>
-            </select>
-
-            <div className="h-4 w-px bg-slate-200" />
-
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
-              <Switch
-                checked={availableOnly}
-                onCheckedChange={setAvailableOnly}
-              />
-              <span>Available Today</span>
-            </label>
-          </div>
+              {s}
+            </button>
+          ))}
         </div>
 
         {filteredEnps.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <p className="text-sm font-medium text-slate-900">
-              No ENPs match your selected filters.
-            </p>
-            <p className="text-xs text-slate-500 mt-1">
-              Try clearing the specialty or rating filter to see all commissioned notaries.
+          <div className="rounded-xl border border-dashed border-stone-300 bg-[#FAF9F6] p-12 text-center">
+            <p className="text-sm font-medium text-[#0B1220]">
+              No commissioned ENPs match your selected filters.
             </p>
             <Button
               variant="outline"
@@ -121,74 +93,72 @@ export function FeaturedENPs() {
               onClick={() => {
                 setSpecialty("All Specialties");
                 setAvailableOnly(false);
-                setMinRating(0);
               }}
             >
               Reset Filters
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredEnps.map((enp) => (
               <div
                 key={enp.id}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col"
+                className="group rounded-xl border border-stone-200 bg-[#FAF9F6]/60 p-6 hover:bg-white hover:border-stone-300 hover:shadow-[0_14px_34px_-22px_rgba(11,18,32,0.16)] transition-all flex flex-col"
               >
-                <div className="flex items-start gap-3.5">
-                  <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${enp.avatarBg}`}
-                  >
-                    {enp.initials}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="text-sm font-semibold text-slate-900 truncate">
-                        {enp.name}
-                      </h3>
-                      <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    {/* Refined Monochrome / Brass-Rimmed Monogram */}
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#9A7B2C]/40 bg-[#0B1220] font-editorial text-sm font-medium text-[#FAF9F6]">
+                      {enp.initials}
                     </div>
-                    <p className="text-xs text-slate-500 truncate mt-0.5">
-                      {enp.title}
-                    </p>
-                    <div className="flex items-center gap-2 mt-1.5 text-[11px] text-slate-500 tabular-nums">
-                      <span>Roll #{enp.rollNo}</span>
-                      <span>·</span>
-                      <span className="inline-flex items-center gap-0.5 text-slate-700 font-semibold">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        {enp.rating.toFixed(1)}
-                      </span>
-                      <span>({enp.completedActs} acts)</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="text-sm font-semibold text-[#0B1220] truncate">
+                          {enp.name}
+                        </h3>
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#065F46] shrink-0" />
+                      </div>
+                      <p className="font-mono text-[10.5px] text-stone-500 tabular-nums mt-0.5">
+                        Roll #{enp.rollNo} · {enp.ibpChapter}
+                      </p>
                     </div>
                   </div>
+
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#0B1220] tabular-nums shrink-0">
+                    <Star className="h-3 w-3 fill-[#9A7B2C] text-[#9A7B2C]" />
+                    {enp.rating.toFixed(1)}
+                  </span>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {enp.specialties.map((spec) => (
-                    <Badge key={spec} variant="secondary" className="text-[11px] font-normal">
-                      {spec}
-                    </Badge>
-                  ))}
-                </div>
+                <p className="text-xs text-stone-600 mt-3.5 leading-relaxed">
+                  {enp.specialties.join(" · ")}
+                </p>
 
-                <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2 text-xs text-slate-600 flex-1">
+                <div className="mt-4 pt-3.5 border-t border-stone-200/80 space-y-1.5 text-xs text-stone-600 flex-1">
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <MapPin className="h-3.5 w-3.5 text-stone-400 shrink-0" />
                     <span className="truncate">{enp.location}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                    <span className={enp.availableToday ? "text-emerald-700 font-medium" : "text-slate-600"}>
+                    <Clock className="h-3.5 w-3.5 text-stone-400 shrink-0" />
+                    <span
+                      className={
+                        enp.availableToday
+                          ? "text-[#065F46] font-medium"
+                          : "text-stone-600"
+                      }
+                    >
                       Next: {enp.nextSlot}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="mt-5 pt-4 border-t border-stone-200/80 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                    <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-stone-400">
                       REN Fee
                     </p>
-                    <p className="text-base font-bold text-slate-900 tabular-nums">
+                    <p className="font-editorial text-xl font-medium text-[#0B1220] tabular-nums">
                       {formatPHP(enp.fees.REN)}
                     </p>
                   </div>

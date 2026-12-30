@@ -118,7 +118,7 @@ export const ENP_LIST: ENPProfile[] = [
     languages: ["English", "Filipino"],
     verified: true,
     initials: "MR",
-    avatarBg: "bg-slate-900 text-white",
+    avatarBg: "bg-[#0B1220] text-white",
   },
   {
     id: "enp-2",
@@ -139,7 +139,7 @@ export const ENP_LIST: ENPProfile[] = [
     languages: ["English", "Filipino"],
     verified: true,
     initials: "RB",
-    avatarBg: "bg-blue-700 text-white",
+    avatarBg: "bg-[#0B1220] text-white",
   },
   {
     id: "enp-3",
@@ -160,7 +160,7 @@ export const ENP_LIST: ENPProfile[] = [
     languages: ["English", "Filipino", "Cebuano"],
     verified: true,
     initials: "PL",
-    avatarBg: "bg-emerald-700 text-white",
+    avatarBg: "bg-[#065F46] text-white",
   },
   {
     id: "enp-4",
@@ -181,7 +181,7 @@ export const ENP_LIST: ENPProfile[] = [
     languages: ["English", "Filipino"],
     verified: true,
     initials: "JV",
-    avatarBg: "bg-slate-800 text-white",
+    avatarBg: "bg-[#151E2E] text-white",
   },
   {
     id: "enp-5",
@@ -223,7 +223,7 @@ export const ENP_LIST: ENPProfile[] = [
     languages: ["English", "Filipino"],
     verified: true,
     initials: "LC",
-    avatarBg: "bg-slate-700 text-white",
+    avatarBg: "bg-[#1E293B] text-white",
   },
 ];
 

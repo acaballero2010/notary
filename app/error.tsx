@@ -18,14 +18,14 @@ export default function AppError({
         <AlertTriangle className="h-7 w-7" />
       </div>
       <div className="space-y-2">
-        <h1 className="text-xl font-bold text-slate-900">
+        <h1 className="text-xl font-bold text-[#0B1220]">
           Something went wrong
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-stone-600">
           An unexpected error occurred while loading this Selyo.PH screen. Your notarized documents and Electronic Notarial Book remain safely encrypted.
         </p>
         {error.digest && (
-          <p className="font-mono text-[11px] text-slate-400">
+          <p className="font-mono text-[11px] text-stone-400">
             Error Reference: {error.digest}
           </p>
         )}

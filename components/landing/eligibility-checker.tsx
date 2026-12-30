@@ -8,9 +8,12 @@ import {
   AlertTriangle,
   ArrowRight,
   Search,
-  FileText,
+  ChevronRight,
 } from "lucide-react";
-import { DOCUMENT_ELIGIBILITY, type DocumentEligibilityItem } from "@/lib/mock-data";
+import {
+  DOCUMENT_ELIGIBILITY,
+  type DocumentEligibilityItem,
+} from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,46 +39,51 @@ export function EligibilityChecker() {
     DOCUMENT_ELIGIBILITY.find((i) => i.id === selectedId) ?? eligibleItems[0];
 
   return (
-    <section id="eligibility" className="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <section
+      id="eligibility"
+      className="py-16 sm:py-22 bg-[#FAF9F6] border-b border-stone-200"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2">
-              Interactive Document Eligibility Checker
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A7B2C] mb-2">
+              Instrument Eligibility Index
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              Check if your document qualifies for eNotarization
+            <h2 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0B1220]">
+              Verify if your document qualifies for eNotarization
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Select a document category or search by instrument name (e.g., SPA, Affidavit of Loss, Deed of Sale, Will).
-            </p>
           </div>
           <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search document type..."
-              className="pl-9"
+              placeholder="Search SPA, Affidavit, Deed, Will..."
+              className="pl-9 bg-white border-stone-300"
               aria-label="Search document eligibility"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Cards Grid */}
-          <div className="lg:col-span-8 space-y-6">
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-3 flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Eligible for REN &amp; IEN ({eligibleItems.length})
-              </h3>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Ruled Legal Reference Index */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
+              <div className="px-5 py-3 border-b border-stone-200 bg-stone-50/70 flex items-center justify-between">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#065F46] font-semibold">
+                  Eligible Instruments ({eligibleItems.length})
+                </span>
+                <span className="font-mono text-[10.5px] text-stone-400">
+                  REN &amp; IEN
+                </span>
+              </div>
+
               {eligibleItems.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+                <div className="p-8 text-center text-sm text-stone-500">
                   No eligible categories match &ldquo;{query}&rdquo;.
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="divide-y divide-stone-100">
                   {eligibleItems.map((item) => {
                     const isSelected = selectedItem?.id === item.id;
                     return (
@@ -84,33 +92,35 @@ export function EligibilityChecker() {
                         type="button"
                         onClick={() => setSelectedId(item.id)}
                         className={cn(
-                          "text-left rounded-xl border p-4 transition-all cursor-pointer",
+                          "w-full text-left px-5 py-4 flex items-center justify-between gap-4 transition-colors cursor-pointer",
                           isSelected
-                            ? "border-blue-600 bg-blue-50/40 ring-1 ring-blue-600"
-                            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60"
+                            ? "bg-[#FAF9F6] border-l-2 border-l-[#0B1220]"
+                            : "hover:bg-stone-50/70"
                         )}
                       >
-                        <div className="flex items-start justify-between gap-2 mb-1.5">
-                          <span className="text-sm font-semibold text-slate-900">
-                            {item.category}
-                          </span>
-                          <Badge variant="verified" className="shrink-0 text-[10px]">
-                            Eligible
-                          </Badge>
-                        </div>
-                        <p className="text-xs text-slate-600 line-clamp-2 mb-2.5">
-                          {item.description}
-                        </p>
-                        <div className="flex flex-wrap gap-1">
-                          {item.examples.slice(0, 2).map((ex) => (
-                            <span
-                              key={ex}
-                              className="inline-block rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600"
-                            >
-                              {ex}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2.5">
+                            <span className="text-sm font-semibold text-[#0B1220]">
+                              {item.category}
                             </span>
-                          ))}
+                            {item.recommendedAct && (
+                              <span className="font-mono text-[10px] text-stone-500 uppercase">
+                                · {item.recommendedAct}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-stone-500 mt-1 truncate">
+                            {item.examples.join(" · ")}
+                          </p>
                         </div>
+                        <ChevronRight
+                          className={cn(
+                            "h-4 w-4 shrink-0 transition-transform",
+                            isSelected
+                              ? "text-[#0B1220] translate-x-0.5"
+                              : "text-stone-300"
+                          )}
+                        />
                       </button>
                     );
                   })}
@@ -118,110 +128,101 @@ export function EligibilityChecker() {
               )}
             </div>
 
-            {/* Excluded Statutory Notice */}
-            <div className="rounded-xl border border-red-200 bg-red-50/60 p-4 sm:p-5">
+            {/* Stark Statutory Exclusion Notice */}
+            <div className="rounded-xl border border-red-200/90 bg-red-50/50 p-5 space-y-3.5">
               <div className="flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
-                <div className="space-y-3 flex-1">
-                  <div>
-                    <h3 className="text-sm font-semibold text-red-900">
-                      Excluded Documents under A.M. No. 24-10-14-SC
-                    </h3>
-                    <p className="text-xs text-red-800/90 mt-0.5 leading-relaxed">
-                      Under the 2025 Rules on Electronic Notarization, <strong>Notarial Wills</strong> and <strong>Depositions</strong> cannot be notarized electronically and must be executed via traditional paper notarization or judicial procedure.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {excludedItems.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSelectedId(item.id)}
-                        className={cn(
-                          "text-left rounded-lg border bg-white p-3 transition-all cursor-pointer",
-                          selectedItem?.id === item.id
-                            ? "border-red-500 ring-1 ring-red-500"
-                            : "border-red-200 hover:border-red-300"
-                        )}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-slate-900">
-                            {item.category}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-red-700">
-                            <XCircle className="h-3 w-3" />
-                            Excluded
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-1">
-                          {item.examples.join(" · ")}
-                        </p>
-                      </button>
-                    ))}
-                  </div>
+                <AlertTriangle className="h-4 w-4 text-red-700 shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="text-sm font-semibold text-red-950">
+                    Statutorily Excluded under A.M. No. 24-10-14-SC
+                  </h3>
+                  <p className="text-xs text-red-900/80 mt-0.5 leading-relaxed">
+                    <strong>Notarial Wills</strong> and <strong>Depositions</strong> cannot be executed electronically and must follow traditional paper or judicial rules.
+                  </p>
                 </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-7">
+                {excludedItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedId(item.id)}
+                    className={cn(
+                      "text-left rounded-lg border bg-white px-3.5 py-2.5 transition-all cursor-pointer",
+                      selectedItem?.id === item.id
+                        ? "border-red-600 ring-1 ring-red-600"
+                        : "border-red-200 hover:border-red-300"
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#0B1220]">
+                        {item.category}
+                      </span>
+                      <XCircle className="h-3.5 w-3.5 text-red-700 shrink-0" />
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Detail Inspector Panel */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
+          {/* Right: Editorial Dossier Panel */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24">
             {selectedItem && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-slate-700" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Eligibility Assessment
-                    </span>
-                  </div>
+              <div className="rounded-xl border border-stone-200 bg-white p-6 sm:p-7 space-y-5 shadow-[0_14px_40px_-24px_rgba(11,18,32,0.12)]">
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-stone-100">
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-stone-400">
+                    Rule Assessment
+                  </span>
                   {selectedItem.eligible ? (
                     <Badge variant="verified">
                       <CheckCircle2 className="h-3 w-3" />
-                      Eligible
+                      Eligible for REN / IEN
                     </Badge>
                   ) : (
                     <Badge variant="destructive">
                       <XCircle className="h-3 w-3" />
-                      Not Eligible
+                      Excluded
                     </Badge>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-lg font-bold text-slate-900">
+                  <h3 className="font-editorial text-2xl font-medium text-[#0B1220]">
                     {selectedItem.category}
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                  </h3>
+                  <p className="text-sm text-stone-600 mt-1.5 leading-relaxed">
                     {selectedItem.description}
                   </p>
                 </div>
 
                 {selectedItem.recommendedAct && (
-                  <div className="rounded-lg border border-slate-200 bg-white p-3">
-                    <p className="text-[11px] font-medium text-slate-500">
-                      Recommended Notarial Act
-                    </p>
-                    <p className="text-sm font-semibold text-slate-900 mt-0.5">
+                  <div className="flex items-center justify-between rounded-lg border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+                    <span className="text-xs text-stone-500">
+                      Recommended Act
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-[#0B1220]">
                       {selectedItem.recommendedAct}
-                    </p>
+                    </span>
                   </div>
                 )}
 
                 <div>
-                  <p className="text-xs font-semibold text-slate-700 mb-2">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-stone-400 mb-2.5">
                     Common Philippine Instruments
                   </p>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {selectedItem.examples.map((ex) => (
                       <li
                         key={ex}
-                        className="flex items-center gap-2 text-xs text-slate-600"
+                        className="flex items-center gap-2.5 text-sm text-stone-700"
                       >
                         <span
                           className={cn(
                             "h-1.5 w-1.5 rounded-full shrink-0",
-                            selectedItem.eligible ? "bg-emerald-500" : "bg-red-500"
+                            selectedItem.eligible
+                              ? "bg-[#065F46]"
+                              : "bg-red-600"
                           )}
                         />
                         {ex}
@@ -232,26 +233,32 @@ export function EligibilityChecker() {
 
                 <div
                   className={cn(
-                    "rounded-lg p-3 text-xs leading-relaxed border",
+                    "rounded-lg p-3.5 text-xs leading-relaxed border",
                     selectedItem.eligible
-                      ? "bg-blue-50/70 border-blue-200 text-blue-900"
+                      ? "bg-[#FAF9F6] border-stone-200 text-stone-700"
                       : "bg-red-50 border-red-200 text-red-900"
                   )}
                 >
-                  <strong>Rule Note:</strong> {selectedItem.ruleNote}
+                  <strong className="text-[#0B1220]">Rule Note:</strong>{" "}
+                  {selectedItem.ruleNote}
                 </div>
 
                 {selectedItem.eligible ? (
-                  <Button asChild className="w-full" variant="blue">
-                    <Link
-                      href={`/book?service=REN&act=${encodeURIComponent(
-                        selectedItem.recommendedAct || "Acknowledgment"
-                      )}`}
-                    >
-                      Notarize this Document
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
+                  <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <Button asChild className="flex-1" variant="default">
+                      <Link
+                        href={`/book?service=REN&act=${encodeURIComponent(
+                          selectedItem.recommendedAct || "Acknowledgment"
+                        )}`}
+                      >
+                        Notarize Now
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline">
+                      <Link href="/templates">Use Template</Link>
+                    </Button>
+                  </div>
                 ) : (
                   <Button asChild className="w-full" variant="outline">
                     <Link href="/book?service=CONSULTATION">

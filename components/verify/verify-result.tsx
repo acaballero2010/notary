@@ -133,8 +133,8 @@ export function VerifyResult({ code }: { code: string }) {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl w-full px-4 py-16 flex flex-col items-center justify-center gap-3 text-sm text-slate-500">
-        <Loader2 className="h-6 w-6 animate-spin text-blue-700" />
+      <div className="mx-auto max-w-3xl w-full px-4 py-16 flex flex-col items-center justify-center gap-3 text-sm text-stone-500">
+        <Loader2 className="h-6 w-6 animate-spin text-[#1E3A8A]" />
         <span>Verifying certificate against Electronic Notarial Book...</span>
       </div>
     );
@@ -143,16 +143,16 @@ export function VerifyResult({ code }: { code: string }) {
   if (!data) {
     return (
       <div className="mx-auto max-w-2xl w-full px-4 py-14">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-4 shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+        <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center space-y-4 shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">
             <XCircle className="h-6 w-6" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-xl font-bold text-[#0B1220]">
             Document Record Not Found
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             No Electronic Notarial Book entry matches code{" "}
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-[#0B1220]">
               {normalized}
             </span>
             . Double-check the reference code on the notarial certificate.
@@ -188,7 +188,7 @@ export function VerifyResult({ code }: { code: string }) {
             <Database className="h-3 w-3" />
             {data.source === "firestore" ? "Live Firestore ENB" : "Demo Registry"}
           </Badge>
-          <span className="text-xs font-mono text-slate-500 tabular-nums">
+          <span className="text-xs font-mono text-stone-500 tabular-nums">
             {data.referenceCode}
           </span>
         </div>
@@ -198,7 +198,7 @@ export function VerifyResult({ code }: { code: string }) {
       {isValid ? (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#065F46] text-white shadow-xs">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
@@ -214,7 +214,7 @@ export function VerifyResult({ code }: { code: string }) {
               </p>
             </div>
           </div>
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white border border-emerald-200 text-slate-900">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white border border-emerald-200 text-[#0B1220]">
             <QrCode className="h-9 w-9" />
           </div>
         </div>
@@ -239,11 +239,11 @@ export function VerifyResult({ code }: { code: string }) {
       )}
 
       {/* Detailed Registry Record */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-2xs">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div className="rounded-2xl border border-stone-200 bg-white p-6 space-y-5 shadow-2xs">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-100">
           <div className="flex items-center gap-2">
-            <FileCheck2 className="h-4 w-4 text-blue-700" />
-            <h2 className="text-sm font-bold text-slate-900">
+            <FileCheck2 className="h-4 w-4 text-[#1E3A8A]" />
+            <h2 className="text-sm font-bold text-[#0B1220]">
               Notarial Registry Details
             </h2>
           </div>
@@ -254,43 +254,43 @@ export function VerifyResult({ code }: { code: string }) {
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <dt className="text-slate-500">Document Title</dt>
-            <dd className="font-semibold text-slate-900 mt-0.5 text-sm">
+            <dt className="text-stone-500">Document Title</dt>
+            <dd className="font-semibold text-[#0B1220] mt-0.5 text-sm">
               {data.documentTitle}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500">Notarial Act Type</dt>
-            <dd className="font-semibold text-slate-900 mt-0.5 text-sm">
+            <dt className="text-stone-500">Notarial Act Type</dt>
+            <dd className="font-semibold text-[#0B1220] mt-0.5 text-sm">
               {data.notarialAct}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500">Commissioned ENP</dt>
-            <dd className="font-semibold text-slate-900 mt-0.5">
+            <dt className="text-stone-500">Commissioned ENP</dt>
+            <dd className="font-semibold text-[#0B1220] mt-0.5">
               {data.enp.name}
             </dd>
-            <dd className="text-[11px] text-slate-500 tabular-nums">
+            <dd className="text-[11px] text-stone-500 tabular-nums">
               Roll #{data.enp.rollNo} · Commission {data.enp.commissionNo}
             </dd>
           </div>
           <div>
-            <dt className="text-slate-500">Timestamp &amp; Jurisdiction</dt>
-            <dd className="font-semibold text-slate-900 mt-0.5 tabular-nums">
+            <dt className="text-stone-500">Timestamp &amp; Jurisdiction</dt>
+            <dd className="font-semibold text-[#0B1220] mt-0.5 tabular-nums">
               {data.timestamp}
             </dd>
-            <dd className="text-[11px] text-slate-500">{data.enp.location}</dd>
+            <dd className="text-[11px] text-stone-500">{data.enp.location}</dd>
           </div>
         </dl>
 
         {/* SHA-256 Digest + Local PDF Hash Verification */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+        <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700">
-              <Lock className="h-3.5 w-3.5 text-blue-700" />
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700">
+              <Lock className="h-3.5 w-3.5 text-[#1E3A8A]" />
               SHA-256 Document Hash
             </div>
-            <label className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-blue-700 hover:bg-blue-50 cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-[#1E3A8A] hover:bg-stone-100 cursor-pointer">
               <FileUp className="h-3.5 w-3.5" />
               <span>Verify Local PDF File</span>
               <input
@@ -301,12 +301,12 @@ export function VerifyResult({ code }: { code: string }) {
               />
             </label>
           </div>
-          <p className="font-mono text-[11px] text-slate-600 break-all">
+          <p className="font-mono text-[11px] text-stone-600 break-all">
             {data.sha256Hash}
           </p>
           {fileCheckStatus === "match" && (
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-800 flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#065F46] shrink-0" />
               <span>
                 <strong>Exact Bit-for-Bit Match!</strong> The uploaded PDF&apos;s SHA-256 digest matches the Electronic Notarial Book record.
               </span>
@@ -326,18 +326,18 @@ export function VerifyResult({ code }: { code: string }) {
         </div>
 
         {/* Server-Side Masked Party Names + Rate-Limited Single-Use PIN */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+        <div className="rounded-xl border border-stone-200 bg-[#FAF9F6]/70 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold text-[#0B1220] flex items-center gap-1.5">
                 {unmasked ? (
-                  <Eye className="h-3.5 w-3.5 text-emerald-600" />
+                  <Eye className="h-3.5 w-3.5 text-[#065F46]" />
                 ) : (
-                  <EyeOff className="h-3.5 w-3.5 text-slate-500" />
+                  <EyeOff className="h-3.5 w-3.5 text-stone-500" />
                 )}
                 Signatories &amp; Parties (Server-Enforced DPA RA 10173 Masking)
               </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-stone-500 mt-0.5">
                 PINs are verified server-side with rate limiting and never exposed to client browsers.
               </p>
             </div>
@@ -357,7 +357,7 @@ export function VerifyResult({ code }: { code: string }) {
             {data.parties.map((party) => (
               <li
                 key={party}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 flex items-center justify-between"
+                className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-[#0B1220] flex items-center justify-between"
               >
                 <span>{party}</span>
                 <Badge variant={unmasked ? "verified" : "secondary"} className="text-[10px]">
@@ -373,7 +373,7 @@ export function VerifyResult({ code }: { code: string }) {
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1"
             >
               <div className="relative flex-1">
-                <KeyRound className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                <KeyRound className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone-400" />
                 <Input
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value)}

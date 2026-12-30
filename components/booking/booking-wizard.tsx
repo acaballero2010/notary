@@ -390,7 +390,7 @@ export function BookingWizard() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 sm:py-16">
         <div className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8 shadow-sm text-center space-y-5">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-[#065F46] border border-emerald-200">
             <CheckCircle2 className="h-7 w-7" />
           </div>
           <div>
@@ -399,43 +399,43 @@ export function BookingWizard() {
                 ? "Booking Saved to Cloud Firestore · eKYC Cleared"
                 : "Booking Confirmed · eKYC Cleared"}
             </Badge>
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-2xl font-bold text-[#0B1220]">
               Your {serviceType} Session is Scheduled
             </h1>
-            <p className="text-sm text-slate-600 mt-1.5">
+            <p className="text-sm text-stone-600 mt-1.5">
               Reference Code:{" "}
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">
+              <span className="font-mono font-semibold text-[#0B1220] tabular-nums">
                 {confirmedRefCode}
               </span>
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left space-y-2.5 text-sm">
+          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 text-left space-y-2.5 text-sm">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">Assigned ENP</span>
-              <span className="font-semibold text-slate-900">{selectedEnp.name}</span>
+              <span className="text-stone-500">Assigned ENP</span>
+              <span className="font-semibold text-[#0B1220]">{selectedEnp.name}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">Schedule</span>
-              <span className="font-medium text-slate-900 tabular-nums">
+              <span className="text-stone-500">Schedule</span>
+              <span className="font-medium text-[#0B1220] tabular-nums">
                 {selectedDate} · {selectedSlot} PHT
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">Notarial Act</span>
-              <span className="font-medium text-slate-900">{notarialAct}</span>
+              <span className="text-stone-500">Notarial Act</span>
+              <span className="font-medium text-[#0B1220]">{notarialAct}</span>
             </div>
             {documentName && (
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Document</span>
-                <span className="font-medium text-slate-900 truncate max-w-[240px]">
+                <span className="text-stone-500">Document</span>
+                <span className="font-medium text-[#0B1220] truncate max-w-[240px]">
                   {documentName}
                 </span>
               </div>
             )}
-            <div className="flex justify-between gap-2 pt-2 border-t border-slate-200">
-              <span className="font-semibold text-slate-700">Estimated Total (Pay upon sealing)</span>
-              <span className="font-bold text-slate-900 tabular-nums">
+            <div className="flex justify-between gap-2 pt-2 border-t border-stone-200">
+              <span className="font-semibold text-stone-700">Estimated Total (Pay upon sealing)</span>
+              <span className="font-bold text-[#0B1220] tabular-nums">
                 {formatPHP(totalFee)}
               </span>
             </div>
@@ -463,10 +463,10 @@ export function BookingWizard() {
       <div className="mb-8">
         <div className="flex items-center justify-between gap-4 mb-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A7B2C]">
               A.M. No. 24-10-14-SC Guided Booking
             </p>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">
+            <h1 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0B1220] mt-1">
               Book Electronic Notarization
             </h1>
           </div>
@@ -490,10 +490,10 @@ export function BookingWizard() {
                 className={cn(
                   "text-left rounded-lg border p-2.5 sm:p-3 transition-all",
                   current
-                    ? "border-slate-900 bg-white shadow-2xs"
+                    ? "border-[#0B1220] bg-white shadow-2xs"
                     : completed
                     ? "border-emerald-200 bg-emerald-50/50 cursor-pointer"
-                    : "border-slate-200 bg-slate-100/60 opacity-70"
+                    : "border-stone-200 bg-stone-100/60 opacity-70"
                 )}
               >
                 <div className="flex items-center justify-between mb-1">
@@ -501,16 +501,16 @@ export function BookingWizard() {
                     className={cn(
                       "inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold tabular-nums",
                       current
-                        ? "bg-slate-900 text-white"
+                        ? "bg-[#0B1220] text-white"
                         : completed
-                        ? "bg-emerald-600 text-white"
-                        : "bg-slate-200 text-slate-600"
+                        ? "bg-[#065F46] text-white"
+                        : "bg-stone-200 text-stone-600"
                     )}
                   >
                     {completed ? "✓" : num}
                   </span>
                 </div>
-                <p className="text-[11px] sm:text-xs font-semibold text-slate-900 truncate">
+                <p className="text-[11px] sm:text-xs font-semibold text-[#0B1220] truncate">
                   {label}
                 </p>
               </button>
@@ -524,12 +524,12 @@ export function BookingWizard() {
         <div className="lg:col-span-8 space-y-6">
           {/* STEP 1: Service Type */}
           {step === 1 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="font-editorial text-2xl font-medium text-[#0B1220]">
                   1. Select Service Type
                 </h2>
-                <p className="text-sm text-slate-500 mt-0.5">
+                <p className="text-sm text-stone-500 mt-0.5">
                   Choose between Remote Electronic Notarization (REN), In-Person Electronic Notarization (IEN), or an online legal consultation.
                 </p>
               </div>
@@ -546,8 +546,8 @@ export function BookingWizard() {
                       className={cn(
                         "w-full text-left rounded-xl border p-4 sm:p-5 transition-all cursor-pointer",
                         active
-                          ? "border-blue-600 bg-blue-50/40 ring-1 ring-blue-600"
-                          : "border-slate-200 bg-white hover:border-slate-300"
+                          ? "border-[#0B1220] bg-[#FAF9F6] ring-1 ring-[#0B1220]"
+                          : "border-stone-200 bg-white hover:border-stone-300"
                       )}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -556,31 +556,31 @@ export function BookingWizard() {
                             className={cn(
                               "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                               active
-                                ? "bg-blue-700 text-white"
-                                : "bg-slate-100 text-slate-700"
+                                ? "bg-[#0B1220] text-white"
+                                : "bg-stone-100 text-stone-700"
                             )}
                           >
                             <Icon className="h-5 w-5" />
                           </div>
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm sm:text-base font-semibold text-slate-900">
+                              <span className="text-sm sm:text-base font-semibold text-[#0B1220]">
                                 {opt.title}
                               </span>
                               <Badge variant={active ? "compliant" : "secondary"} className="text-[10px]">
                                 {opt.badge}
                               </Badge>
                             </div>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                            <p className="text-xs sm:text-sm text-stone-600 mt-1">
                               {opt.subtitle}
                             </p>
                           </div>
                         </div>
                       </div>
-                      <ul className="mt-3 pl-13 space-y-1 text-xs text-slate-600">
+                      <ul className="mt-3 pl-13 space-y-1 text-xs text-stone-600">
                         {opt.details.map((d) => (
                           <li key={d} className="flex items-center gap-1.5">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#065F46] shrink-0" />
                             {d}
                           </li>
                         ))}
@@ -594,12 +594,12 @@ export function BookingWizard() {
 
           {/* STEP 2: Notarial Act & Document Upload */}
           {step === 2 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-6">
+            <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-6">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="font-editorial text-2xl font-medium text-[#0B1220]">
                   2. Select Notarial Act &amp; Upload PDF/PDF-A
                 </h2>
-                <p className="text-sm text-slate-500 mt-0.5">
+                <p className="text-sm text-stone-500 mt-0.5">
                   Specify the notarial act required by the receiving bank or agency, then upload your clean PDF-A document.
                 </p>
               </div>
@@ -616,17 +616,17 @@ export function BookingWizard() {
                       className={cn(
                         "text-left rounded-xl border p-4 transition-all cursor-pointer",
                         active
-                          ? "border-blue-600 bg-blue-50/40 ring-1 ring-blue-600"
-                          : "border-slate-200 hover:border-slate-300"
+                          ? "border-[#0B1220] bg-[#FAF9F6] ring-1 ring-[#0B1220]"
+                          : "border-stone-200 hover:border-stone-300"
                       )}
                     >
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-[#0B1220]">
                         {act.id}
                       </p>
-                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      <p className="text-xs text-stone-600 mt-1 leading-relaxed">
                         {act.description}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-2">
+                      <p className="text-[11px] text-stone-400 mt-2">
                         e.g. {act.example}
                       </p>
                     </button>
@@ -664,13 +664,13 @@ export function BookingWizard() {
               {/* PDF Upload Zone */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-semibold text-slate-900">
+                  <label className="text-sm font-semibold text-[#0B1220]">
                     Upload Document (PDF / PDF-A)
                   </label>
                   <button
                     type="button"
                     onClick={loadSampleDocument}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E3A8A] hover:underline cursor-pointer"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     Load Sample Philippine PDF
@@ -678,12 +678,12 @@ export function BookingWizard() {
                 </div>
 
                 {!documentName ? (
-                  <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-8 text-center hover:border-blue-500 hover:bg-blue-50/30 transition-colors cursor-pointer">
-                    <FileUp className="h-8 w-8 text-slate-400 mb-2" />
-                    <p className="text-sm font-medium text-slate-900">
+                  <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-stone-300 bg-[#FAF9F6]/70 p-8 text-center hover:border-[#0B1220] hover:bg-[#FAF9F6] transition-colors cursor-pointer">
+                    <FileUp className="h-8 w-8 text-stone-400 mb-2" />
+                    <p className="text-sm font-medium text-[#0B1220]">
                       Click to upload PDF or PDF-A
                     </p>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-stone-500 mt-1">
                       Max 25 MB · Notarial Wills and Depositions are not accepted
                     </p>
                     <input
@@ -696,14 +696,14 @@ export function BookingWizard() {
                 ) : (
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-[#065F46]">
                         <FileText className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-900 truncate">
+                        <p className="text-sm font-semibold text-[#0B1220] truncate">
                           {documentName}
                         </p>
-                        <p className="text-xs text-emerald-700 tabular-nums">
+                        <p className="text-xs text-[#065F46] tabular-nums">
                           {documentSize}
                         </p>
                       </div>
@@ -725,10 +725,10 @@ export function BookingWizard() {
 
                 {/* Automated Compliance Pre-Check Results */}
                 {precheckResult && (
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2 text-xs">
+                  <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 space-y-2 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-900 flex items-center gap-1.5">
-                        <Sparkles className="h-3.5 w-3.5 text-blue-700" />
+                      <span className="font-semibold text-[#0B1220] flex items-center gap-1.5">
+                        <Sparkles className="h-3.5 w-3.5 text-[#1E3A8A]" />
                         Automated Pre-Session Compliance Check
                       </span>
                       <Badge
@@ -751,7 +751,7 @@ export function BookingWizard() {
                           className={cn(
                             "flex items-center gap-1.5 text-[11px]",
                             c.status === "pass"
-                              ? "text-emerald-700"
+                              ? "text-[#065F46]"
                               : c.status === "warn"
                               ? "text-amber-700"
                               : "text-red-700 font-semibold"
@@ -776,13 +776,13 @@ export function BookingWizard() {
           {step === 3 && (
             <div className="space-y-6">
               {/* Signers & Witnesses */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+              <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-bold text-slate-900">
+                    <h2 className="font-editorial text-2xl font-medium text-[#0B1220]">
                       3A. Signers &amp; Witnesses
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-500">
+                    <p className="text-xs sm:text-sm text-stone-500">
                       Add all principals and instrumental witnesses who will appear in the session.
                     </p>
                   </div>
@@ -801,10 +801,10 @@ export function BookingWizard() {
                   {participants.map((p, index) => (
                     <div
                       key={p.id}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 items-center"
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 p-3.5 items-center"
                     >
                       <div className="sm:col-span-4">
-                        <label className="text-[11px] font-medium text-slate-500 block mb-1">
+                        <label className="text-[11px] font-medium text-stone-500 block mb-1">
                           Full Legal Name #{index + 1}
                         </label>
                         <Input
@@ -816,7 +816,7 @@ export function BookingWizard() {
                         />
                       </div>
                       <div className="sm:col-span-4">
-                        <label className="text-[11px] font-medium text-slate-500 block mb-1">
+                        <label className="text-[11px] font-medium text-stone-500 block mb-1">
                           Email Address
                         </label>
                         <Input
@@ -829,7 +829,7 @@ export function BookingWizard() {
                         />
                       </div>
                       <div className="sm:col-span-3">
-                        <label className="text-[11px] font-medium text-slate-500 block mb-1">
+                        <label className="text-[11px] font-medium text-stone-500 block mb-1">
                           Role
                         </label>
                         <select
@@ -837,7 +837,7 @@ export function BookingWizard() {
                           onChange={(e) =>
                             updateParticipant(p.id, "role", e.target.value)
                           }
-                          className="flex h-10 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                          className="flex h-10 w-full rounded-lg border border-stone-200 bg-white px-2.5 text-xs font-medium text-[#0B1220] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
                         >
                           <option value="Principal Signer">Principal Signer</option>
                           <option value="Instrumental Witness">Instrumental Witness</option>
@@ -849,7 +849,7 @@ export function BookingWizard() {
                           type="button"
                           onClick={() => removeParticipant(p.id)}
                           disabled={participants.length <= 1}
-                          className="p-2 text-slate-400 hover:text-red-600 disabled:opacity-30 cursor-pointer"
+                          className="p-2 text-stone-400 hover:text-red-600 disabled:opacity-30 cursor-pointer"
                           aria-label="Remove participant"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -861,12 +861,12 @@ export function BookingWizard() {
               </div>
 
               {/* eKYC Identity Verification UI */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+              <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-5">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="font-editorial text-2xl font-medium text-[#0B1220]">
                     3B. eKYC Identity &amp; PH Geolocation Verification
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500">
+                  <p className="text-xs sm:text-sm text-stone-500">
                     Competent evidence of identity and Philippine territorial presence required for REN.
                   </p>
                 </div>
@@ -874,13 +874,13 @@ export function BookingWizard() {
                 {/* Gov ID Selection & Upload */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                    <label className="text-xs font-semibold text-stone-700 block mb-1.5">
                       Competent Government-Issued ID
                     </label>
                     <select
                       value={idType}
                       onChange={(e) => setIdType(e.target.value)}
-                      className="flex h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="flex h-10 w-full rounded-lg border border-stone-200 bg-white px-3 text-sm text-[#0B1220] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]"
                     >
                       {ID_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -891,7 +891,7 @@ export function BookingWizard() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                    <label className="text-xs font-semibold text-stone-700 block mb-1.5">
                       ID Front &amp; Back Scan
                     </label>
                     <Button
@@ -913,27 +913,27 @@ export function BookingWizard() {
                 </div>
 
                 {/* Selfie / Liveness Check */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <div
                       className={cn(
                         "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                         livenessState === "verified"
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-slate-200 text-slate-700"
+                          ? "bg-emerald-100 text-[#065F46]"
+                          : "bg-stone-200 text-stone-700"
                       )}
                     >
                       {livenessState === "scanning" ? (
-                        <Loader2 className="h-5 w-5 animate-spin text-blue-700" />
+                        <Loader2 className="h-5 w-5 animate-spin text-[#1E3A8A]" />
                       ) : (
                         <Camera className="h-5 w-5" />
                       )}
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-[#0B1220]">
                         Biometric Selfie &amp; Liveness Check
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-stone-500 mt-0.5">
                         {livenessState === "verified"
                           ? `Face match 99.4% · Anti-spoofing passed${
                               ekycVerificationId ? ` · ID: ${ekycVerificationId}` : ""
@@ -960,28 +960,28 @@ export function BookingWizard() {
                 </div>
 
                 {/* PH Geolocation Consent */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-2.5">
                   <label className="flex items-start gap-3 cursor-pointer">
                     <Checkbox
                       checked={geoConsent}
                       onCheckedChange={(v) => handleGeoToggle(v === true)}
                       className="mt-0.5"
                     />
-                    <div className="text-xs text-slate-700 leading-relaxed">
-                      <span className="font-semibold text-slate-900 block">
+                    <div className="text-xs text-stone-700 leading-relaxed">
+                      <span className="font-semibold text-[#0B1220] block">
                         Philippine Territorial Geolocation Consent
                       </span>
                       I consent to GPS/IP geolocation logging confirming that I am physically located within the Republic of the Philippines during the electronic notarial act.
                     </div>
                   </label>
                   {geoLoading && (
-                    <div className="pl-7 flex items-center gap-1.5 text-xs text-blue-700">
+                    <div className="pl-7 flex items-center gap-1.5 text-xs text-[#1E3A8A]">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       Verifying GPS coordinates, IP &amp; anti-VPN status...
                     </div>
                   )}
                   {!geoLoading && geoVerified && (
-                    <div className="pl-7 flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-700">
+                    <div className="pl-7 flex flex-wrap items-center gap-2 text-xs font-medium text-[#065F46]">
                       <span className="inline-flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5" />
                         {geoDetails?.jurisdictionLabel ||
@@ -999,12 +999,12 @@ export function BookingWizard() {
 
           {/* STEP 4: Select ENP, Time Slot & Confirm */}
           {step === 4 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-6">
+            <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-6">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="font-editorial text-2xl font-medium text-[#0B1220]">
                   4. Select Commissioned ENP &amp; Time Slot
                 </h2>
-                <p className="text-sm text-slate-500 mt-0.5">
+                <p className="text-sm text-stone-500 mt-0.5">
                   Pick your Electronic Notary Public and preferred Philippine Standard Time (PHT) slot.
                 </p>
               </div>
@@ -1024,8 +1024,8 @@ export function BookingWizard() {
                       className={cn(
                         "text-left rounded-xl border p-3.5 transition-all cursor-pointer",
                         active
-                          ? "border-blue-600 bg-blue-50/40 ring-1 ring-blue-600"
-                          : "border-slate-200 hover:border-slate-300"
+                          ? "border-[#0B1220] bg-[#FAF9F6] ring-1 ring-[#0B1220]"
+                          : "border-stone-200 hover:border-stone-300"
                       )}
                     >
                       <div className="flex items-center gap-3">
@@ -1035,19 +1035,19 @@ export function BookingWizard() {
                           {enp.initials}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-slate-900 truncate">
+                          <p className="text-xs font-semibold text-[#0B1220] truncate">
                             {enp.name}
                           </p>
-                          <p className="text-[11px] text-slate-500 truncate">
+                          <p className="text-[11px] text-stone-500 truncate">
                             {enp.location}
                           </p>
                         </div>
                       </div>
-                      <div className="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-                        <span className="text-slate-500 tabular-nums">
+                      <div className="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-stone-100">
+                        <span className="text-stone-500 tabular-nums">
                           Roll #{enp.rollNo}
                         </span>
-                        <span className="font-bold text-slate-900 tabular-nums">
+                        <span className="font-bold text-[#0B1220] tabular-nums">
                           {formatPHP(enp.fees[serviceType])}
                         </span>
                       </div>
@@ -1057,10 +1057,10 @@ export function BookingWizard() {
               </div>
 
               {/* Date & Time Slots */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-stone-100">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-2">
-                    <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                  <label className="text-xs font-semibold text-stone-700 flex items-center gap-1.5 mb-2">
+                    <Calendar className="h-3.5 w-3.5 text-stone-400" />
                     Select Date
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -1072,8 +1072,8 @@ export function BookingWizard() {
                         className={cn(
                           "rounded-lg border px-3 py-2 text-xs font-medium text-left cursor-pointer",
                           selectedDate === d
-                            ? "border-slate-900 bg-slate-900 text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                            ? "border-[#0B1220] bg-[#0B1220] text-white"
+                            : "border-stone-200 bg-white text-stone-700 hover:bg-[#FAF9F6]"
                         )}
                       >
                         {d}
@@ -1083,8 +1083,8 @@ export function BookingWizard() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-2">
-                    <Clock className="h-3.5 w-3.5 text-slate-400" />
+                  <label className="text-xs font-semibold text-stone-700 flex items-center gap-1.5 mb-2">
+                    <Clock className="h-3.5 w-3.5 text-stone-400" />
                     Available Slots (PHT)
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -1096,8 +1096,8 @@ export function BookingWizard() {
                         className={cn(
                           "rounded-lg border px-3 py-2 text-xs font-medium tabular-nums cursor-pointer",
                           selectedSlot === slot
-                            ? "border-blue-700 bg-blue-700 text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                            ? "border-[#0B1220] bg-[#0B1220] text-white"
+                            : "border-stone-200 bg-white text-stone-700 hover:bg-[#FAF9F6]"
                         )}
                       >
                         {slot}
@@ -1155,9 +1155,9 @@ export function BookingWizard() {
 
         {/* Right Summary Card (Transparent PHP Fee Breakdown) */}
         <aside className="lg:col-span-4 lg:sticky lg:top-28">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-2xs">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4 shadow-2xs">
+            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+              <h3 className="font-editorial text-lg font-medium text-[#0B1220]">
                 Booking Summary
               </h3>
               <Badge variant="compliant">{serviceType}</Badge>
@@ -1165,58 +1165,58 @@ export function BookingWizard() {
 
             <div className="space-y-2.5 text-xs">
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Notarial Act</span>
-                <span className="font-semibold text-slate-900">{notarialAct}</span>
+                <span className="text-stone-500">Notarial Act</span>
+                <span className="font-semibold text-[#0B1220]">{notarialAct}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Assigned ENP</span>
-                <span className="font-medium text-slate-900 text-right">
+                <span className="text-stone-500">Assigned ENP</span>
+                <span className="font-medium text-[#0B1220] text-right">
                   {selectedEnp.name}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Parties</span>
-                <span className="font-medium text-slate-900 tabular-nums">
+                <span className="text-stone-500">Parties</span>
+                <span className="font-medium text-[#0B1220] tabular-nums">
                   {participants.length} {participants.length === 1 ? "signer" : "participants"}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Schedule</span>
-                <span className="font-medium text-slate-900 tabular-nums">
+                <span className="text-stone-500">Schedule</span>
+                <span className="font-medium text-[#0B1220] tabular-nums">
                   {selectedSlot} PHT
                 </span>
               </div>
             </div>
 
             {/* Fee Breakdown */}
-            <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
-              <p className="font-semibold text-slate-700 uppercase tracking-wider text-[10px]">
+            <div className="pt-3 border-t border-stone-100 space-y-2 text-xs">
+              <p className="font-semibold text-stone-700 uppercase tracking-wider text-[10px]">
                 Transparent Fee Breakdown (PHP)
               </p>
               <div className="flex justify-between tabular-nums">
-                <span className="text-slate-500">ENP Professional Fee</span>
-                <span className="text-slate-900 font-medium">{formatPHP(enpFee)}</span>
+                <span className="text-stone-500">ENP Professional Fee</span>
+                <span className="text-[#0B1220] font-medium">{formatPHP(enpFee)}</span>
               </div>
               <div className="flex justify-between tabular-nums">
-                <span className="text-slate-500">eKYC, Vault &amp; ENB Seal Fee</span>
-                <span className="text-slate-900 font-medium">
+                <span className="text-stone-500">eKYC, Vault &amp; ENB Seal Fee</span>
+                <span className="text-[#0B1220] font-medium">
                   {formatPHP(PLATFORM_FEE_PHP)}
                 </span>
               </div>
               <div className="flex justify-between tabular-nums">
-                <span className="text-slate-500">VAT (12%)</span>
-                <span className="text-slate-900 font-medium">{formatPHP(vatAmount)}</span>
+                <span className="text-stone-500">VAT (12%)</span>
+                <span className="text-[#0B1220] font-medium">{formatPHP(vatAmount)}</span>
               </div>
-              <div className="flex justify-between items-baseline pt-2.5 border-t border-slate-200 tabular-nums">
-                <span className="text-sm font-bold text-slate-900">Total</span>
-                <span className="text-lg font-bold text-slate-900">
+              <div className="flex justify-between items-baseline pt-2.5 border-t border-stone-200 tabular-nums">
+                <span className="text-sm font-bold text-[#0B1220]">Total</span>
+                <span className="text-lg font-bold text-[#0B1220]">
                   {formatPHP(totalFee)}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 flex items-start gap-2 text-[11px] text-slate-600">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="rounded-lg bg-[#FAF9F6] border border-stone-200 p-3 flex items-start gap-2 text-[11px] text-stone-600">
+              <ShieldCheck className="h-4 w-4 text-[#065F46] shrink-0 mt-0.5" />
               <span>
                 No upfront charge. Payment is collected only after the ENP approves and prepares the sealed PDF-A.
               </span>
@@ -1226,13 +1226,13 @@ export function BookingWizard() {
       </div>
 
       {/* Mobile Sticky Bottom CTA Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 shadow-lg lg:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-30 border-t border-stone-200 bg-white/95 backdrop-blur-md px-4 py-3 shadow-lg lg:hidden">
         <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
           <div>
-            <p className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            <p className="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">
               Est. Total (incl. VAT)
             </p>
-            <p className="text-base font-bold text-slate-900 tabular-nums">
+            <p className="text-base font-bold text-[#0B1220] tabular-nums">
               {formatPHP(totalFee)}
             </p>
           </div>

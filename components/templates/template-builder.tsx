@@ -189,10 +189,10 @@ export function TemplateBuilder() {
           <Scale className="h-3 w-3" />
           A.M. No. 24-10-14-SC Ready Drafts
         </Badge>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0B1220]">
           Guided Philippine Legal Templates
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-1.5">
+        <p className="text-sm sm:text-base text-stone-600 mt-1.5">
           Generate clean, properly formatted Philippine legal PDFs with compliant Acknowledgment or unsigned Jurat blocks—ready to upload into your REN session.
         </p>
       </div>
@@ -210,19 +210,19 @@ export function TemplateBuilder() {
                 className={cn(
                   "w-full text-left rounded-xl border p-4 transition-all cursor-pointer",
                   active
-                    ? "border-blue-600 bg-blue-50/40 ring-1 ring-blue-600"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-[#0B1220] bg-[#FAF9F6] ring-1 ring-[#0B1220]"
+                    : "border-stone-200 bg-white hover:border-stone-300"
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-900">
+                  <span className="text-sm font-bold text-[#0B1220]">
                     {t.title}
                   </span>
                   <Badge variant={t.recommendedAct === "Jurat" ? "warning" : "verified"} className="text-[10px] shrink-0">
                     {t.recommendedAct}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
                   {t.subtitle}
                 </p>
               </button>
@@ -231,25 +231,25 @@ export function TemplateBuilder() {
         </div>
 
         {/* Form Builder */}
-        <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="lg:col-span-7 rounded-2xl border border-stone-200 bg-white p-6 shadow-2xs space-y-5">
+          <div className="flex items-center justify-between border-b border-stone-100 pb-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0B1220] text-white">
                 <FileText className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">{tpl.title}</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-base font-bold text-[#0B1220]">{tpl.title}</h2>
+                <p className="text-xs text-stone-500">
                   Recommended Notarial Act: <strong>{tpl.recommendedAct}</strong>
                 </p>
               </div>
             </div>
-            <Sparkles className="h-4 w-4 text-blue-700" />
+            <Sparkles className="h-4 w-4 text-[#1E3A8A]" />
           </div>
 
           <form onSubmit={handleGeneratePdf} className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-slate-700 block mb-1">
+              <label className="text-xs font-semibold text-stone-700 block mb-1">
                 {tpl.partyLabel}
               </label>
               <Input
@@ -260,7 +260,7 @@ export function TemplateBuilder() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 block mb-1">
+              <label className="text-xs font-semibold text-stone-700 block mb-1">
                 {tpl.counterpartyLabel}
               </label>
               <Input
@@ -271,7 +271,7 @@ export function TemplateBuilder() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 block mb-1">
+              <label className="text-xs font-semibold text-stone-700 block mb-1">
                 City / Municipality (Philippines)
               </label>
               <Input
@@ -282,7 +282,7 @@ export function TemplateBuilder() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 block mb-1">
+              <label className="text-xs font-semibold text-stone-700 block mb-1">
                 Specific Purpose / Statement of Facts
               </label>
               <textarea
@@ -290,13 +290,13 @@ export function TemplateBuilder() {
                 rows={3}
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                className="flex w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="flex w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-[#0B1220] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
               />
             </div>
 
             {generated && (
               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-[#065F46] shrink-0" />
                 <span>
                   Clean PDF draft downloaded! Upload it directly into the Booking Wizard to schedule your REN session.
                 </span>

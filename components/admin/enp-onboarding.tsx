@@ -156,10 +156,10 @@ export function ENPOnboardingPortal() {
               A.M. No. 24-10-14-SC Credential Registry
             </Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0B1220] mt-2">
             ENP Onboarding &amp; Commission Verification
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-stone-600 mt-1">
             Verify Supreme Court Roll standing, Electronic Notarial Commissions, IBP/PTR/MCLE compliance, and enforce automatic expiry lockouts.
           </p>
         </div>
@@ -167,20 +167,20 @@ export function ENPOnboardingPortal() {
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs text-slate-500">Active Commissioned ENPs</p>
-          <p className="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">
+        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs">
+          <p className="text-xs text-stone-500">Active Commissioned ENPs</p>
+          <p className="text-2xl font-bold text-[#065F46] mt-1 tabular-nums">
             {records.filter((r) => r.status === "Active").length}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs text-slate-500">Pending Credential Review</p>
+        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs">
+          <p className="text-xs text-stone-500">Pending Credential Review</p>
           <p className="text-2xl font-bold text-amber-700 mt-1 tabular-nums">
             {records.filter((r) => r.status === "Pending Review").length}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs text-slate-500">Expired / Auto-Locked</p>
+        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-2xs">
+          <p className="text-xs text-stone-500">Expired / Auto-Locked</p>
           <p className="text-2xl font-bold text-red-700 mt-1 tabular-nums">
             {records.filter((r) => r.status === "Expired — Locked").length}
           </p>
@@ -206,7 +206,7 @@ export function ENPOnboardingPortal() {
             return (
               <div
                 key={rec.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -228,16 +228,16 @@ export function ENPOnboardingPortal() {
                       )}
                       {rec.status}
                     </Badge>
-                    <span className="font-mono text-xs font-semibold text-slate-700 tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-stone-700 tabular-nums">
                       Roll #{rec.rollNo} · {rec.commissionNo}
                     </span>
                   </div>
 
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-[#0B1220]">
                     {rec.name}
                   </h2>
 
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600 tabular-nums">
                     <span>
                       <strong>Expiry:</strong> {rec.commissionExpiry}
                     </span>
@@ -252,7 +252,7 @@ export function ENPOnboardingPortal() {
                     </span>
                   </div>
 
-                  <p className="font-mono text-[11px] text-slate-500">
+                  <p className="font-mono text-[11px] text-stone-500">
                     PNPKI Cert Serial: {rec.pnpkiSerial}
                   </p>
                 </div>
@@ -294,19 +294,19 @@ export function ENPOnboardingPortal() {
 
         {/* TAB 2: Apply as Commissioned ENP */}
         <TabsContent value="apply">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 max-w-2xl space-y-5 shadow-2xs">
+          <div className="rounded-2xl border border-stone-200 bg-white p-6 max-w-2xl space-y-5 shadow-2xs">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-[#0B1220]">
                 Register as a Commissioned Electronic Notary Public
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
                 Submit your Supreme Court Roll, Electronic Notarial Commission, IBP Good Standing, PTR, and MCLE details for verification.
               </p>
             </div>
 
             {submitted && (
               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-[#065F46] shrink-0" />
                 <span>
                   Application submitted! Switch to the <strong>Commission Registry</strong> tab to review and approve.
                 </span>
@@ -315,7 +315,7 @@ export function ENPOnboardingPortal() {
 
             <form onSubmit={handleApply} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   Full Name (as in Roll of Attorneys)
                 </label>
                 <Input
@@ -326,7 +326,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   Roll of Attorneys No.
                 </label>
                 <Input
@@ -337,7 +337,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   Electronic Notarial Commission No.
                 </label>
                 <Input
@@ -350,7 +350,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   Commission Expiry Date
                 </label>
                 <Input
@@ -363,7 +363,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   IBP Chapter
                 </label>
                 <Input
@@ -376,7 +376,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   IBP Official Receipt No. (Current Year)
                 </label>
                 <Input
@@ -387,7 +387,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   PTR No. &amp; Place Issued
                 </label>
                 <Input
@@ -398,7 +398,7 @@ export function ENPOnboardingPortal() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                <label className="text-xs font-semibold text-stone-700 block mb-1">
                   MCLE Compliance No.
                 </label>
                 <Input

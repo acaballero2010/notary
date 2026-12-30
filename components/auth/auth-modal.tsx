@@ -67,10 +67,10 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
       <DialogContent className="max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1220] text-white">
               <ShieldCheck className="h-4 w-4" />
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E3A8A]">
               Firebase Auth · Selyo.PH
             </span>
           </div>
@@ -113,17 +113,17 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
           </Button>
 
           <div className="relative flex items-center justify-center">
-            <div className="w-full border-t border-slate-200" />
-            <span className="bg-white px-2.5 text-[11px] uppercase tracking-wider text-slate-400">
+            <div className="w-full border-t border-stone-200" />
+            <span className="bg-white px-2.5 text-[11px] uppercase tracking-wider text-stone-400">
               or email
             </span>
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-stone-200" />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3">
             {mode === "signup" && (
               <div className="relative">
-                <User className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <User className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -135,7 +135,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
             )}
 
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
               <Input
                 type="email"
                 value={email}
@@ -147,7 +147,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
             </div>
 
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
               <Input
                 type="password"
                 value={password}
@@ -178,7 +178,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
             </Button>
           </form>
 
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-stone-500">
             {mode === "signin" ? "New to Selyo.PH? " : "Already have an account? "}
             <button
               type="button"
@@ -186,7 +186,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
                 setMode(mode === "signin" ? "signup" : "signin");
                 setError("");
               }}
-              className="font-semibold text-blue-700 hover:underline cursor-pointer"
+              className="font-semibold text-[#1E3A8A] hover:underline cursor-pointer"
             >
               {mode === "signin" ? "Create an account" : "Sign in"}
             </button>

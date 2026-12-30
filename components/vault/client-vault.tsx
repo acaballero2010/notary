@@ -113,10 +113,10 @@ export function ClientVault() {
               {source === "firestore" ? "Live Firestore" : "Demo Vault"}
             </Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1.5">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#0B1220] mt-1.5">
             My Notarized Documents
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-stone-600 mt-1">
             Download your QR-sealed PDF certificates and rotate single-use PINs before sharing with Philippine banks or agencies.
           </p>
         </div>
@@ -139,7 +139,7 @@ export function ClientVault() {
         {entries.map((entry) => (
           <div
             key={entry.referenceCode}
-            className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs hover:border-slate-300 transition-all space-y-4"
+            className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-2xs hover:border-stone-300 transition-all space-y-4"
           >
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
               <div className="space-y-1.5 min-w-0">
@@ -151,14 +151,14 @@ export function ClientVault() {
                   <Badge variant="outline" className="text-[10px]">
                     {entry.notarialAct}
                   </Badge>
-                  <span className="font-mono text-xs text-slate-500 tabular-nums">
+                  <span className="font-mono text-xs text-stone-500 tabular-nums">
                     {entry.referenceCode}
                   </span>
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                <h2 className="text-base sm:text-lg font-bold text-[#0B1220]">
                   {entry.documentTitle}
                 </h2>
-                <p className="text-xs text-slate-600 tabular-nums">
+                <p className="text-xs text-stone-600 tabular-nums">
                   {entry.enpName} · {entry.entryNo}, {entry.pageNo}, {entry.bookNo} ({entry.seriesOf}) · {entry.timestamp}
                 </p>
               </div>
@@ -188,16 +188,16 @@ export function ClientVault() {
             </div>
 
             {/* Single-Use PIN & Bank Sharing Bar */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-slate-200 text-blue-700">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-stone-200 text-[#1E3A8A]">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
                     Single-Use Bank Verification PIN (DPA RA 10173)
                   </p>
-                  <p className="text-sm font-mono font-bold text-slate-900 tabular-nums tracking-widest mt-0.5">
+                  <p className="text-sm font-mono font-bold text-[#0B1220] tabular-nums tracking-widest mt-0.5">
                     {entry.verificationPin}
                   </p>
                 </div>
@@ -232,16 +232,16 @@ export function ClientVault() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] text-slate-500 font-mono truncate">
-              <FileCheck2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2 text-[11px] text-stone-500 font-mono truncate">
+              <FileCheck2 className="h-3.5 w-3.5 text-[#065F46] shrink-0" />
               <span className="truncate">SHA-256: {entry.sha256Hash}</span>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4 flex items-center gap-3 text-xs text-slate-600">
-        <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+      <div className="rounded-xl border border-stone-200 bg-white p-4 flex items-center gap-3 text-xs text-stone-600">
+        <ShieldCheck className="h-5 w-5 text-[#065F46] shrink-0" />
         <span>
           Rotating a single-use PIN immediately invalidates previous unmasking codes for receiving banks while keeping the document&apos;s cryptographic SHA-256 seal intact.
         </span>

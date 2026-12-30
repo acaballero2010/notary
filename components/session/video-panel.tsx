@@ -221,25 +221,25 @@ export function VideoPanel({
   };
 
   return (
-    <div className="flex flex-col h-full rounded-2xl border border-slate-200 bg-slate-950 text-white overflow-hidden shadow-sm">
+    <div className="flex flex-col h-full rounded-2xl border border-stone-200 bg-[#0B1220] text-white overflow-hidden shadow-sm">
       {/* Top Recording & Encryption Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-900 border-b border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#0B1220] border-b border-white/10">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 border border-red-500/30 px-2.5 py-1 text-[11px] font-semibold text-red-400">
             <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
             {isRecording ? "Recording WebM" : "Recording Active"}
           </span>
-          <span className="text-xs font-mono text-slate-300 tabular-nums">
+          <span className="text-xs font-mono text-stone-300 tabular-nums">
             {formatTimer(seconds)}
           </span>
           {recordingBytes > 0 && (
-            <span className="text-[10px] font-mono text-slate-400 tabular-nums">
+            <span className="text-[10px] font-mono text-stone-400 tabular-nums">
               ({(recordingBytes / 1024).toFixed(0)} KB)
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-slate-400">
+        <div className="flex items-center gap-2 text-[11px] text-stone-400">
           <Lock className="h-3.5 w-3.5 text-emerald-400" />
           <span className="hidden sm:inline uppercase tracking-wider text-[10px]">
             {webrtcProvider} · DTLS-SRTP
@@ -250,26 +250,26 @@ export function VideoPanel({
       {/* Video Feeds Grid */}
       <div className="flex-1 p-3.5 sm:p-4 space-y-3 overflow-y-auto">
         {/* Primary ENP Feed */}
-        <div className="relative rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/80 aspect-video flex flex-col items-center justify-center overflow-hidden">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-700 text-white text-xl font-bold shadow-lg ring-4 ring-blue-500/20">
+        <div className="relative rounded-xl bg-gradient-to-br from-[#151E2E] to-[#0B1220] border border-white/15 aspect-video flex flex-col items-center justify-center overflow-hidden">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#9A7B2C]/50 bg-[#0B1220] font-editorial text-xl font-medium text-[#FAF9F6] shadow-lg">
             MR
           </div>
           <p className="mt-3 text-sm font-semibold text-white">{enpName}</p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-stone-400">
             Commissioned Electronic Notary Public · Makati City
           </p>
 
           <div className="absolute top-3 left-3 flex items-center gap-1.5">
-            <Badge className="bg-blue-600/90 text-white border-0 text-[10px]">
+            <Badge className="bg-[#0B1220]/90 text-white border-0 text-[10px]">
               <ShieldCheck className="h-3 w-3" />
               Host ENP
             </Badge>
           </div>
           <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px]">
-            <span className="rounded-md bg-slate-950/75 px-2 py-1 text-slate-200 backdrop-blur-xs">
+            <span className="rounded-md bg-[#0B1220]/75 px-2 py-1 text-stone-200 backdrop-blur-xs">
               HD 1080p · Audio Clear
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-950/80 border border-emerald-500/30 px-2 py-1 text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-950/80 border border-[#065F46]/30 px-2 py-1 text-emerald-300">
               <Radio className="h-3 w-3" />
               Live
             </span>
@@ -279,7 +279,7 @@ export function VideoPanel({
         {/* Client (Live Webcam) & Witness Feeds */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Principal Signer */}
-          <div className="relative rounded-xl bg-slate-900 border border-slate-700/80 min-h-[164px] flex flex-col items-center justify-center overflow-hidden">
+          <div className="relative rounded-xl bg-[#0B1220] border border-white/15/80 min-h-[164px] flex flex-col items-center justify-center overflow-hidden">
             <video
               ref={videoRef}
               autoPlay
@@ -294,7 +294,7 @@ export function VideoPanel({
               <div className="p-4 flex flex-col items-center justify-center text-center">
                 {camOn ? (
                   <>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-700 text-white text-sm font-bold ring-4 ring-emerald-500/20">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#065F46] text-white text-sm font-bold ring-4 ring-emerald-500/20">
                       JC
                     </div>
                     <p className="mt-2 text-xs font-semibold text-white">
@@ -303,13 +303,13 @@ export function VideoPanel({
                     <button
                       type="button"
                       onClick={enableLiveCamera}
-                      className="mt-2 rounded-md bg-blue-600 hover:bg-blue-700 px-2.5 py-1 text-[10px] font-semibold text-white cursor-pointer"
+                      className="mt-2 rounded-md bg-[#0B1220] hover:bg-[#0B1220] px-2.5 py-1 text-[10px] font-semibold text-white cursor-pointer"
                     >
                       Enable Live Camera
                     </button>
                   </>
                 ) : (
-                  <div className="text-slate-500">
+                  <div className="text-stone-500">
                     <VideoOff className="h-7 w-7 mx-auto mb-1.5" />
                     <p className="text-xs">Camera Paused</p>
                   </div>
@@ -317,12 +317,12 @@ export function VideoPanel({
               </div>
             )}
             <div className="absolute top-2.5 left-2.5 z-10">
-              <span className="rounded bg-slate-950/80 px-1.5 py-0.5 text-[10px] text-slate-200">
+              <span className="rounded bg-[#0B1220]/80 px-1.5 py-0.5 text-[10px] text-stone-200">
                 You (Client)
               </span>
             </div>
             <div className="absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between text-[10px]">
-              <span className="inline-flex items-center gap-1 rounded bg-slate-950/75 px-1.5 py-0.5 text-emerald-300 truncate max-w-full">
+              <span className="inline-flex items-center gap-1 rounded bg-[#0B1220]/75 px-1.5 py-0.5 text-emerald-300 truncate max-w-full">
                 <MapPin className="h-3 w-3 shrink-0" />
                 <span className="truncate">
                   {geoResult
@@ -334,18 +334,18 @@ export function VideoPanel({
           </div>
 
           {/* Witness Feed */}
-          <div className="relative rounded-xl bg-slate-900 border border-slate-700/80 p-4 min-h-[164px] flex flex-col items-center justify-center">
+          <div className="relative rounded-xl bg-[#0B1220] border border-white/15/80 p-4 min-h-[164px] flex flex-col items-center justify-center">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-700 text-white text-sm font-bold ring-4 ring-indigo-500/20">
               ED
             </div>
             <p className="mt-2.5 text-xs font-semibold text-white text-center">
               {witnessName || "Elena R. Dela Cruz"}
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5">
+            <p className="text-[10px] text-stone-400 mt-0.5">
               Instrumental Witness · eKYC Cleared
             </p>
             <div className="absolute top-2.5 left-2.5">
-              <span className="rounded bg-slate-950/80 px-1.5 py-0.5 text-[10px] text-slate-300">
+              <span className="rounded bg-[#0B1220]/80 px-1.5 py-0.5 text-[10px] text-stone-300">
                 Witness
               </span>
             </div>
@@ -361,21 +361,21 @@ export function VideoPanel({
         )}
 
         {/* Compliance Snapshot Strip */}
-        <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 flex items-center justify-between gap-3">
+        <div className="rounded-xl border border-white/10 bg-[#0B1220]/80 p-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             {idSnapshotUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={idSnapshotUrl}
                 alt="Captured ID Hold-Up Frame"
-                className="h-10 w-14 rounded border border-emerald-500/50 object-cover shrink-0"
+                className="h-10 w-14 rounded border border-[#065F46]/50 object-cover shrink-0"
               />
             )}
             <div className="text-xs min-w-0">
-              <p className="font-medium text-slate-200">
+              <p className="font-medium text-stone-200">
                 Mandatory ID Hold-Up Capture
               </p>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-stone-400 truncate">
                 {idCaptured
                   ? "Timestamped ID frame archived to Encrypted Vault."
                   : "Capture live video frame of Principal holding PhilSys ID."}
@@ -405,7 +405,7 @@ export function VideoPanel({
       </div>
 
       {/* Bottom Call & Recording Controls */}
-      <div className="px-4 py-3 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 py-3 bg-[#0B1220] border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -413,7 +413,7 @@ export function VideoPanel({
             className={cn(
               "flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer",
               micOn
-                ? "bg-slate-800 text-white hover:bg-slate-700"
+                ? "bg-[#151E2E] text-white hover:bg-[#1E293B]"
                 : "bg-red-600 text-white hover:bg-red-700"
             )}
             aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
@@ -427,7 +427,7 @@ export function VideoPanel({
             className={cn(
               "flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer",
               camOn
-                ? "bg-slate-800 text-white hover:bg-slate-700"
+                ? "bg-[#151E2E] text-white hover:bg-[#1E293B]"
                 : "bg-red-600 text-white hover:bg-red-700"
             )}
             aria-label={camOn ? "Turn off camera" : "Turn on camera"}

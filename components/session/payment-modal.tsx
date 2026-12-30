@@ -205,7 +205,7 @@ export function PaymentModal({
             <DialogHeader>
               <div className="flex items-center gap-2 mb-1">
                 <Badge variant="compliant">Payment Gate</Badge>
-                <span className="text-xs text-slate-400 tabular-nums">
+                <span className="text-xs text-stone-400 tabular-nums">
                   {referenceCode}
                 </span>
               </div>
@@ -217,27 +217,27 @@ export function PaymentModal({
 
             <div className="space-y-4">
               {/* Fee Breakdown */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
-                <p className="font-semibold text-slate-900 truncate mb-2">
+              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-2 text-xs">
+                <p className="font-semibold text-[#0B1220] truncate mb-2">
                   {documentTitle}
                 </p>
                 <div className="flex justify-between tabular-nums">
-                  <span className="text-slate-500">ENP Notarial Fee</span>
-                  <span className="font-medium text-slate-900">{formatPHP(enpFee)}</span>
+                  <span className="text-stone-500">ENP Notarial Fee</span>
+                  <span className="font-medium text-[#0B1220]">{formatPHP(enpFee)}</span>
                 </div>
                 <div className="flex justify-between tabular-nums">
-                  <span className="text-slate-500">Platform, ENB &amp; Vault Fee</span>
-                  <span className="font-medium text-slate-900">
+                  <span className="text-stone-500">Platform, ENB &amp; Vault Fee</span>
+                  <span className="font-medium text-[#0B1220]">
                     {formatPHP(PLATFORM_FEE_PHP)}
                   </span>
                 </div>
                 <div className="flex justify-between tabular-nums">
-                  <span className="text-slate-500">VAT (12%)</span>
-                  <span className="font-medium text-slate-900">{formatPHP(vat)}</span>
+                  <span className="text-stone-500">VAT (12%)</span>
+                  <span className="font-medium text-[#0B1220]">{formatPHP(vat)}</span>
                 </div>
-                <div className="flex justify-between items-baseline pt-2 border-t border-slate-200 tabular-nums">
-                  <span className="text-sm font-bold text-slate-900">Amount Due</span>
-                  <span className="text-lg font-bold text-slate-900">
+                <div className="flex justify-between items-baseline pt-2 border-t border-stone-200 tabular-nums">
+                  <span className="text-sm font-bold text-[#0B1220]">Amount Due</span>
+                  <span className="text-lg font-bold text-[#0B1220]">
                     {formatPHP(total)}
                   </span>
                 </div>
@@ -245,7 +245,7 @@ export function PaymentModal({
 
               {/* Payment Methods */}
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-700">
+                <p className="text-xs font-semibold text-stone-700">
                   Select Philippine Payment Channel
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -260,15 +260,15 @@ export function PaymentModal({
                         className={cn(
                           "rounded-xl border p-3 text-left transition-all cursor-pointer",
                           active
-                            ? "border-blue-600 bg-blue-50/50 ring-1 ring-blue-600"
-                            : "border-slate-200 hover:border-slate-300"
+                            ? "border-[#0B1220] bg-[#FAF9F6] ring-1 ring-[#0B1220]"
+                            : "border-stone-200 hover:border-stone-300"
                         )}
                       >
-                        <Icon className="h-4 w-4 text-slate-700 mb-1.5" />
-                        <p className="text-xs font-semibold text-slate-900">
+                        <Icon className="h-4 w-4 text-stone-700 mb-1.5" />
+                        <p className="text-xs font-semibold text-[#0B1220]">
                           {m.label}
                         </p>
-                        <p className="text-[10px] text-slate-500">{m.sub}</p>
+                        <p className="text-[10px] text-stone-500">{m.sub}</p>
                       </button>
                     );
                   })}
@@ -299,7 +299,7 @@ export function PaymentModal({
           </>
         ) : (
           <div className="text-center space-y-4 py-2">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-[#065F46] border border-emerald-200">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
@@ -315,30 +315,30 @@ export function PaymentModal({
               </DialogDescription>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left space-y-1.5">
+            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 text-left space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-500">Verification Code</span>
-                <span className="font-mono font-bold text-slate-900 tabular-nums">
+                <span className="text-stone-500">Verification Code</span>
+                <span className="font-mono font-bold text-[#0B1220] tabular-nums">
                   {referenceCode}
                 </span>
               </div>
               {tsaAttestation && (
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500">PNPKI / PAdES</span>
-                  <span className="font-mono text-emerald-700 font-semibold">
+                  <span className="text-stone-500">PNPKI / PAdES</span>
+                  <span className="font-mono text-[#065F46] font-semibold">
                     {tsaAttestation.pnpkiCertSerial}
                   </span>
                 </div>
               )}
               {paymentReceipt && (
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500">BIR e-OR No.</span>
-                  <span className="font-mono text-slate-900 font-semibold tabular-nums">
+                  <span className="text-stone-500">BIR e-OR No.</span>
+                  <span className="font-mono text-[#0B1220] font-semibold tabular-nums">
                     {paymentReceipt.officialReceiptNo} ({paymentReceipt.channel})
                   </span>
                 </div>
               )}
-              <p className="font-mono text-[10px] text-slate-500 break-all">
+              <p className="font-mono text-[10px] text-stone-500 break-all">
                 SHA-256: {finalHash}
               </p>
             </div>
@@ -362,7 +362,7 @@ export function PaymentModal({
                 className="w-full"
                 onClick={handleDownloadReceipt}
               >
-                <Receipt className="h-4 w-4 text-emerald-700" />
+                <Receipt className="h-4 w-4 text-[#065F46]" />
                 Download BIR-Ready e-Receipt (.pdf)
               </Button>
               <Button asChild variant="outline" size="default" className="w-full">

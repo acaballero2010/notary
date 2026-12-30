@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #faf9f6;
+  --foreground: #0b1220;
   --surface: #ffffff;
-  --primary: #0f172a;
+  --surface-warm: #f5f3ee;
+  --primary: #0b1220;
   --primary-foreground: #ffffff;
-  --accent-blue: #1d4ed8;
-  --accent-emerald: #059669;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
+  --accent-blue: #1e3a8a;
+  --accent-emerald: #065f46;
+  --accent-brass: #9a7b2c;
+  --muted: #f2efe9;
+  --muted-foreground: #57534e;
+  --border: #e6e2d8;
 }
 
 @theme inline {
@@ -21,11 +23,13 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent-blue: var(--accent-blue);
   --color-accent-emerald: var(--accent-emerald);
+  --color-accent-brass: var(--accent-brass);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
@@ -36,25 +40,29 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.font-editorial {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars for legal tables and document viewers */
+/* Subtle archival scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f5f3ee;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d6d1c4;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a8a29e;
 }

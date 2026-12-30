@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { RoleProvider } from "@/lib/role-context";
 import { AuthProvider } from "@/lib/auth-context";
@@ -13,6 +13,19 @@ const inter = Inter({
   display: "swap",
 });
 
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Selyo.PH — Electronic Notarization & Legal Consultation (Philippines)",
   description:
@@ -21,13 +34,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+    <html
+      lang="en"
+      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0B1220] selection:bg-[#0B1220] selection:text-white">
         <AuthProvider>
           <RoleProvider>
             <Suspense
               fallback={
-                <header className="sticky top-0 z-40 h-24 w-full border-b border-slate-200 bg-white" />
+                <header className="sticky top-0 z-40 h-16 w-full border-b border-stone-200/80 bg-[#FAF9F6]/90" />
               }
             >
               <Navbar />

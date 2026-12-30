@@ -1,64 +1,68 @@
-import { ShieldCheck, QrCode, Lock, Scale } from "lucide-react";
+import { NotarialSealMark } from "@/components/brand/notarial-seal-mark";
 
 const TRUST_ITEMS = [
   {
-    icon: Scale,
+    code: "01 / STATUTORY",
     title: "A.M. No. 24-10-14-SC Aligned",
     description:
-      "Built around Supreme Court workflows for Remote (REN) and In-Person (IEN) Electronic Notarization, including mandatory A/V capture and ENB logging.",
+      "Architected around Supreme Court Remote (REN) and In-Person (IEN) rules, mandatory live A/V capture, and sequential Electronic Notarial Book logging.",
   },
   {
-    icon: QrCode,
-    title: "Tamper-Proof Hash & QR Verification",
+    code: "02 / INTEGRITY",
+    title: "SHA-256 & Public QR Registry",
     description:
-      "Every sealed PDF-A carries an embedded SHA-256 cryptographic digest and public QR code verifiable instantaneously by Philippine banks and government agencies.",
+      "Every sealed PDF-A carries an embedded cryptographic digest verifiable bit-for-bit by Philippine banks, SEC, and receiving government agencies.",
   },
   {
-    icon: Lock,
-    title: "AES-256 Encrypted Notarial Vault",
+    code: "03 / PRIVACY",
+    title: "RA 10173 Encrypted Vault",
     description:
-      "Documents, PhilSys eKYC artifacts, and video session recordings are encrypted at rest and in transit in strict compliance with the Data Privacy Act (RA 10173).",
+      "Server-enforced party masking with rate-limited single-use PINs, AES-256 encrypted storage, and WORM audio-video archival.",
   },
   {
-    icon: ShieldCheck,
-    title: "Verified ENP Credentials",
+    code: "04 / STANDING",
+    title: "Verified ENP Commissions",
     description:
-      "Every notary is vetted against the Supreme Court Roll of Attorneys, IBP good standing, and active Electronic Notarial Commission records.",
+      "Active Roll of Attorneys standing, IBP good standing, PTR/MCLE tracking, and automatic commission-expiry sealing lockouts.",
   },
 ];
 
 export function TrustStrip() {
   return (
-    <section className="py-16 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-slate-200 bg-slate-900 text-white p-6 sm:p-10">
-          <div className="max-w-2xl mb-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
-              Institutional Security &amp; Compliance
+    <section className="bg-[#0B1220] text-[#FAF9F6] border-b border-stone-800">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4B45C] mb-2">
+              Institutional Infrastructure
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Trusted infrastructure for banks, enterprises, and Philippine law offices
+            <h2 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-white">
+              Built for Philippine law offices, banks, and corporate secretaries.
             </h2>
           </div>
+          <NotarialSealMark
+            variant="light"
+            className="h-12 w-12 opacity-80 shrink-0"
+          />
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TRUST_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="space-y-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-emerald-400 border border-white/10">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-sm font-semibold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/10 pt-8">
+          {TRUST_ITEMS.map((item) => (
+            <div
+              key={item.code}
+              className="py-5 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0 space-y-2.5"
+            >
+              <p className="font-mono text-[10px] tracking-[0.14em] text-[#D4B45C]">
+                {item.code}
+              </p>
+              <h3 className="text-sm font-semibold text-white">
+                {item.title}
+              </h3>
+              <p className="text-xs text-stone-400 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

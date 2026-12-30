@@ -34,6 +34,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { VideoPanel } from "@/components/session/video-panel";
 import { PaymentModal } from "@/components/session/payment-modal";
+import { NotarialSealMark } from "@/components/brand/notarial-seal-mark";
 
 const CHECKLIST_ITEMS = [
   {
@@ -138,18 +139,18 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
   };
 
   const DocumentAndSealPanel = (
-    <div className="flex flex-col h-full rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+    <div className="flex flex-col h-full rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-sm">
       {/* Document Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#FAF9F6] border-b border-stone-200">
         <div className="flex items-center gap-2 min-w-0">
-          <FileText className="h-4 w-4 text-blue-700 shrink-0" />
-          <span className="text-xs font-semibold text-slate-900 truncate">
+          <FileText className="h-4 w-4 text-[#1E3A8A] shrink-0" />
+          <span className="text-xs font-semibold text-[#0B1220] truncate">
             {uploadedFileName || session.documentTitle}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
-          <label className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
-            <FileUp className="h-3 w-3 text-blue-700" />
+          <label className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-1 text-[10px] font-medium text-stone-700 hover:bg-stone-100 cursor-pointer">
+            <FileUp className="h-3 w-3 text-[#1E3A8A]" />
             <span>{uploadedFileName ? "Replace PDF" : "Attach PDF"}</span>
             <input
               type="file"
@@ -179,17 +180,17 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
       </div>
 
       {/* Scrollable PDF Preview + Interactive Signature/Seal Placeholders */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-slate-100/70 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-stone-100/70 space-y-4">
         {/* Simulated PDF Page */}
-        <div className="mx-auto max-w-xl rounded-lg border border-slate-300 bg-white p-6 sm:p-8 shadow-sm text-slate-800 space-y-4 text-xs leading-relaxed">
-          <div className="text-center space-y-1 border-b border-slate-200 pb-4">
-            <p className="text-[10px] uppercase tracking-widest text-slate-500">
+        <div className="mx-auto max-w-xl rounded-lg border border-stone-300 bg-white p-6 sm:p-8 shadow-sm text-[#1C2434] space-y-4 text-xs leading-relaxed">
+          <div className="text-center space-y-1 border-b border-stone-200 pb-4">
+            <p className="text-[10px] uppercase tracking-widest text-stone-500">
               Republic of the Philippines · City of Makati
             </p>
-            <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
+            <h3 className="text-sm font-bold tracking-wide text-[#0B1220] uppercase">
               {uploadedFileName ? uploadedFileName.replace(/\.pdf$/i, "") : "Special Power of Attorney"}
             </h3>
-            <p className="text-[10px] text-slate-400 tabular-nums">
+            <p className="text-[10px] text-stone-400 tabular-nums">
               PDF-A/1b · Ref: {session.referenceCode}
             </p>
           </div>
@@ -212,31 +213,31 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
               className={cn(
                 "rounded-lg border-2 border-dashed p-3 text-left transition-all cursor-pointer",
                 principalSigned
-                  ? "border-emerald-500 bg-emerald-50/50"
-                  : "border-blue-400 bg-blue-50/40 hover:bg-blue-50"
+                  ? "border-[#065F46] bg-emerald-50/50"
+                  : "border-[#9A7B2C]/70 bg-[#FAF9F6] hover:bg-stone-100/70"
               )}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
                   Principal Signer
                 </span>
                 {principalSigned ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#065F46]" />
                 ) : (
-                  <PenTool className="h-3.5 w-3.5 text-blue-600" />
+                  <PenTool className="h-3.5 w-3.5 text-[#1E3A8A]" />
                 )}
               </div>
               {principalSigned ? (
                 <div>
-                  <p className="font-serif italic text-base text-slate-900">
+                  <p className="font-serif italic text-base text-[#0B1220]">
                     {session.clientName}
                   </p>
-                  <p className="text-[9px] text-emerald-700 font-mono tabular-nums mt-0.5">
+                  <p className="text-[9px] text-[#065F46] font-mono tabular-nums mt-0.5">
                     e-Signed 2026-12-30 13:12:04 PHT
                   </p>
                 </div>
               ) : (
-                <p className="text-xs font-medium text-blue-700 py-1">
+                <p className="text-xs font-medium text-[#1E3A8A] py-1">
                   Click to place Principal e-Signature
                 </p>
               )}
@@ -248,31 +249,31 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
               className={cn(
                 "rounded-lg border-2 border-dashed p-3 text-left transition-all cursor-pointer",
                 witnessSigned
-                  ? "border-emerald-500 bg-emerald-50/50"
-                  : "border-slate-300 bg-slate-50 hover:border-blue-400"
+                  ? "border-[#065F46] bg-emerald-50/50"
+                  : "border-stone-300 bg-[#FAF9F6] hover:border-blue-400"
               )}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
                   Instrumental Witness
                 </span>
                 {witnessSigned ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#065F46]" />
                 ) : (
-                  <PenTool className="h-3.5 w-3.5 text-slate-400" />
+                  <PenTool className="h-3.5 w-3.5 text-stone-400" />
                 )}
               </div>
               {witnessSigned ? (
                 <div>
-                  <p className="font-serif italic text-base text-slate-900">
+                  <p className="font-serif italic text-base text-[#0B1220]">
                     {session.witnessName || "Elena R. Dela Cruz"}
                   </p>
-                  <p className="text-[9px] text-emerald-700 font-mono tabular-nums mt-0.5">
+                  <p className="text-[9px] text-[#065F46] font-mono tabular-nums mt-0.5">
                     e-Signed 2026-12-30 13:12:41 PHT
                   </p>
                 </div>
               ) : (
-                <p className="text-xs font-medium text-slate-600 py-1">
+                <p className="text-xs font-medium text-stone-600 py-1">
                   Click to place Witness e-Signature
                 </p>
               )}
@@ -284,33 +285,33 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
             className={cn(
               "mt-4 rounded-xl border-2 p-4 transition-all",
               enpSealed
-                ? "border-emerald-600 bg-emerald-50/40"
-                : "border-dashed border-slate-300 bg-slate-50"
+                ? "border-[#065F46] bg-emerald-50/40"
+                : "border-dashed border-stone-300 bg-[#FAF9F6]"
             )}
           >
             {enpSealed ? (
               <div className="flex items-center gap-3.5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-300 text-slate-900">
-                  <QrCode className="h-9 w-9" />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white border border-stone-200 text-[#0B1220]">
+                  <NotarialSealMark variant="brass" className="h-10 w-10" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
-                    <ShieldCheck className="h-3.5 w-3.5" />
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#065F46]">
+                    <QrCode className="h-3.5 w-3.5" />
                     ELECTRONIC NOTARIAL SEAL APPLIED
                   </div>
-                  <p className="text-[11px] font-semibold text-slate-900">
+                  <p className="text-[11px] font-semibold text-[#0B1220]">
                     {session.enpName} · Commission No. MKT-ENP-2025-0418
                   </p>
-                  <p className="text-[10px] text-slate-600 tabular-nums">
+                  <p className="text-[10px] text-stone-600 tabular-nums">
                     Doc. No. 142 · Page No. 29 · Book No. III · Series of 2026
                   </p>
-                  <p className="font-mono text-[9px] text-slate-500 truncate">
+                  <p className="font-mono text-[9px] text-stone-500 truncate">
                     SHA-256: {sealedHash}
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-between gap-2 text-slate-500">
+              <div className="flex items-center justify-between gap-2 text-stone-500">
                 <div className="flex items-center gap-2">
                   <Stamp className="h-4 w-4" />
                   <span className="text-xs font-medium">
@@ -326,13 +327,13 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
         </div>
 
         {/* ENP Identity Verification Checklist */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+        <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-              <FileCheck2 className="h-4 w-4 text-blue-700" />
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B1220] flex items-center gap-1.5">
+              <FileCheck2 className="h-4 w-4 text-[#1E3A8A]" />
               ENP Identity Verification Checklist
             </h4>
-            <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+            <span className="text-[11px] font-medium text-stone-500 tabular-nums">
               {Object.values(checkedItems).filter(Boolean).length} /{" "}
               {CHECKLIST_ITEMS.length} verified
             </span>
@@ -342,7 +343,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
             {CHECKLIST_ITEMS.map((item) => (
               <label
                 key={item.id}
-                className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer"
+                className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer"
               >
                 <Checkbox
                   checked={!!checkedItems[item.id]}
@@ -357,7 +358,7 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
       </div>
 
       {/* Bottom Seal Action Bar */}
-      <div className="p-4 bg-white border-t border-slate-200 space-y-2.5">
+      <div className="p-4 bg-white border-t border-stone-200 space-y-2.5">
         {!allChecklistComplete && (
           <p className="text-[11px] text-amber-700 flex items-center gap-1.5">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
@@ -365,9 +366,9 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
           </p>
         )}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-stone-500">
             Session ID:{" "}
-            <span className="font-mono font-semibold text-slate-900 tabular-nums">
+            <span className="font-mono font-semibold text-[#0B1220] tabular-nums">
               {session.id}
             </span>
           </div>
@@ -401,14 +402,14 @@ export function SessionRoom({ sessionId }: { sessionId: string }) {
           </Button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-bold text-slate-900">
-                Live Notarization Session Room
+              <h1 className="font-editorial text-xl sm:text-2xl font-medium text-[#0B1220]">
+                Live Notarization Session
               </h1>
               <Badge variant="compliant" className="tabular-nums">
                 {session.serviceType}
               </Badge>
             </div>
-            <p className="text-xs text-slate-500 tabular-nums">
+            <p className="text-xs text-stone-500 tabular-nums">
               {session.id} · {session.enpName} · {session.scheduledTime}
             </p>
           </div>
