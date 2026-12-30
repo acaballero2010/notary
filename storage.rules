@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Client uploaded PDF/PDF-A documents (max 25 MB)
+    match /documents/{userId}/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+    }
+
+    // Sensitive eKYC ID & liveness artifacts (DPA RA 10173 protected)
+    match /ekyc/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // QR-Sealed PDF-A certificates
+    match /sealed/{referenceCode}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.resource.contentType == 'application/pdf';
+    }
+  }
+}
